@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="720" viewBox="0 0 540 720">
+<title>Three editorial paper slips sit in a pale-blue sorting basket beside a numbered capacity ticket.</title>
+<defs><pattern id="pulp" width="29" height="27" patternUnits="userSpaceOnUse"><path d="M3 8h9m7 12h5M8 18v4" stroke="#8ba1a7" stroke-width=".55" opacity=".24"/></pattern><pattern id="mesh" width="16" height="14" patternUnits="userSpaceOnUse"><path d="M2 3h12v8H2z" fill="none" stroke="#a1bbc9" opacity=".60" stroke-width=".58"/></pattern></defs>
+<path d="M0 0h540v720H0z" fill="#e6edea"/><path d="M24 63h492v595H24z" fill="url(#pulp)" stroke="#bccbc7"/>
+<path d="M42 113h457m-457 505h457" stroke="#bacac5"/>
+<g fill="#425f7c" font-family="monospace" font-size="12" letter-spacing="1.5"><text x="41" y="98">INDEXWELL / SORTING STATION</text><text x="41" y="642">REVIEW BASKET / SELECTION ORDER</text></g>
+<g transform="translate(65 174) rotate(-7 196 184)">
+ <path d="M18 141h383l22 34-30 201H31L4 175Z" fill="#677f8d" opacity=".24" transform="translate(9 12)"/>
+ <path d="M17 129h383l22 34-30 201H30L3 163Z" fill="#9db9ca" stroke="#7295ad"/>
+ <path d="M29 141h357l17 31-30 180H48L17 171Z" fill="#bed3df" stroke="#91afc0"/>
+ <g transform="translate(37 58) rotate(-8 153 65)">
+  <rect x="4" y="9" width="309" height="126" rx="4" fill="#7c8b88" opacity=".20"/>
+  <rect width="309" height="126" rx="4" fill="#fff6d9" stroke="#aab7bb"/>
+  <path d="M11 15v95" stroke="#7699ac" stroke-width="1.3"/>
+  <rect x="21" y="17" width="32" height="29" rx="2" fill="#deeaeb" stroke="#9ab1ba"/>
+  <text x="29" y="36" fill="#456889" font-family="monospace" font-size="13" font-weight="700">01</text>
+  <text x="66" y="37" fill="#344b66" font-family="Georgia,serif" font-size="23" font-style="italic">Coastal index</text>
+  <path d="M22 66h257m-257 16h197" stroke="#a9baa9"/>
+ </g>
+ <g transform="translate(61 124) rotate(7 145 60)">
+  <rect x="4" y="8" width="301" height="122" rx="4" fill="#647e81" opacity=".22"/>
+  <rect width="301" height="122" rx="4" fill="#fcf4db" stroke="#a4b7bd"/>
+  <path d="M11 15v95" stroke="#9a7b63" stroke-width="1.3"/>
+  <rect x="21" y="17" width="32" height="29" rx="2" fill="#e9dac3" stroke="#b0a28a"/>
+  <text x="29" y="36" fill="#935545" font-family="monospace" font-size="13" font-weight="700">02</text>
+  <text x="66" y="37" fill="#344b66" font-family="Georgia,serif" font-size="23" font-style="italic">Route map</text>
+  <path d="M22 66h255m-255 16h197" stroke="#bec0ad"/>
+ </g>
+ <g transform="translate(39 190) rotate(-2 157 65)">
+  <rect x="4" y="8" width="317" height="129" rx="4" fill="#657e81" opacity=".22"/>
+  <rect width="317" height="129" rx="4" fill="#fff7dd" stroke="#a4b7bd"/>
+  <path d="M11 15v95" stroke="#779ab0" stroke-width="1.3"/>
+  <rect x="21" y="17" width="32" height="29" rx="2" fill="#dce7e6" stroke="#9ab1ba"/>
+  <text x="29" y="36" fill="#456889" font-family="monospace" font-size="13" font-weight="700">03</text>
+  <text x="66" y="37" fill="#344b66" font-family="Georgia,serif" font-size="23" font-style="italic">Press sheet</text>
+  <path d="M22 65h260m-260 16h208" stroke="#aebcad"/>
+ </g>
+ <path d="M3 263l16-14h389l14 14-30 101H30Z" fill="#bad1de" stroke="#7d9fb5"/>
+ <path d="M15 267l9-10h378l8 10-26 89H37Z" fill="url(#mesh)" stroke="#a5bdc9"/>
+ <path d="M22 260h380m-364 90h344" stroke="#eef6f1"/>
+ <rect x="116" y="281" width="177" height="48" rx="2" fill="#f6efdb" stroke="#9faeab"/>
+ <text x="128" y="299" fill="#466183" font-family="monospace" font-size="9" letter-spacing=".9">TEMPORARY SHORTLIST</text>
+ <text x="128" y="317" fill="#3b546f" font-family="Georgia,serif" font-size="17" font-style="italic">Review basket</text>
+</g>
+<g transform="translate(332 472) rotate(13 69 50)">
+ <path d="M7 7h136v99H7Z" fill="#767d71" opacity=".16"/>
+ <path d="M0 0h136v99H0Z" fill="#fff2d8" stroke="#b7a18a"/>
+ <path d="M9 12h118m-118 68h118" stroke="#c4af93"/>
+ <text x="12" y="28" fill="#985640" font-family="monospace" font-size="10" letter-spacing="1">CAPACITY TICKET</text>
+ <text x="14" y="67" fill="#374d66" font-family="Georgia,serif" font-style="italic" font-size="34">03 / 03</text>
+ <text x="13" y="92" fill="#985640" font-family="monospace" font-size="8" letter-spacing="1">FULL / WAIT FOR ROOM</text>
+</g>
+</svg>
