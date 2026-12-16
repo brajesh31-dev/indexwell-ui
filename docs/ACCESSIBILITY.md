@@ -10,6 +10,7 @@ Indexwell should be usable when the folder effect is shortened, when pointer inp
 - [Review procedure](#review-procedure)
 - [Limits of current evidence](#limits-of-current-evidence)
 - [Route a record without dragging](#route-a-record-without-dragging)
+- [Browse revisions without scrubbing](#browse-revisions-without-scrubbing)
 
 ## Folder Index Rail review
 
@@ -54,3 +55,8 @@ This guide is a review plan, not an accessibility certification or a hardware su
 ## Route a record without dragging
 
 In Review Triage Tray, every record has a labeled move control in addition to its drag handle. Open that control, choose the destination, and confirm it using the native platform behavior. The same committed state is used for gesture-based and native moves. Undo is a separate button and does not require reconstructing the drag. Keep accessible names unique in real data: two identical titles may need a useful context label, such as a revision or project identifier.
+
+
+## Browse revisions without scrubbing
+
+Revision Spine provides labeled Previous and Next buttons and a native revision slider as alternatives to direct scrubbing. The rail supports arrows and Home/End. Scrubbing previews a possible revision; Escape cancels without an announcement of a changed selection. Keep revision labels distinct and readable, and include the date and change summary in text. Reduced motion changes the transition, not which revision is selected.
