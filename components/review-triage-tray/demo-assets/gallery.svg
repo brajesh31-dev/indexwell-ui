@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="720" viewBox="0 0 540 720">
+<title>Three pale enamel routing bins hold numbered editorial dockets and a terracotta transfer stamp.</title>
+<defs><pattern id="mat" width="23" height="27" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".58" fill="#8eaaad" opacity=".42"/><path d="M8 17h8" stroke="#829a9b" stroke-width=".45" opacity=".15"/></pattern></defs>
+<path d="M0 0h540v720H0z" fill="#e8efee"/><path d="M23 62h494v590H23z" fill="url(#mat)" stroke="#b9cbcf"/>
+<path d="M40 112h460m-460 499h460" stroke="#b7c8cf"/>
+<g font-family="monospace" letter-spacing="2" font-size="12" fill="#3f5872"><text x="41" y="98">INDEXWELL / ROUTING DESK</text><text x="41" y="634">EDITORIAL TRIAGE / THREE ENAMEL BINS</text></g>
+<g transform="translate(56 205) rotate(-8 214 147)">
+ <path d="M19 44h398l10 21v224l-17 18H18L4 287V66Z" fill="#5e7892" stroke="#45637b" opacity=".33" transform="translate(3 12)"/>
+ <path d="M19 44h398l10 21v224l-17 18H18L4 287V66Z" fill="#a6bac9" stroke="#7e9aaf"/>
+ <path d="M23 52h390l7 17v216l-15 14H24L11 287V69Z" fill="#d6e3e9" stroke="#7f9eb0"/>
+ <path d="M141 67v218m142-218v218M23 79h383m-383 198h383" stroke="#92aab7" stroke-width="3"/>
+ <rect x="25" y="87" width="115" height="184" rx="6" fill="#eff2ef" stroke="#a7bcc5"/>
+ <rect x="145" y="87" width="135" height="184" rx="6" fill="#eee5d9" stroke="#b5a18b"/>
+ <rect x="286" y="87" width="117" height="184" rx="6" fill="#e6eeed" stroke="#a6b8bc"/>
+ <g transform="translate(41 125) rotate(6 44 47)">
+  <rect width="85" height="99" rx="3" fill="#fff8e8" stroke="#a1b4c3"/>
+  <path d="M7 38h64M7 53h53m-53 15h64" stroke="#a0b0bb"/><rect x="58" y="10" width="16" height="14" rx="1" fill="#bed2da"/>
+  <text x="8" y="19" font-family="monospace" font-size="11" fill="#486481">A / 01</text>
+ </g>
+ <g transform="translate(169 132) rotate(-5 44 47)">
+  <rect width="87" height="99" rx="3" fill="#fff8e8" stroke="#b3a294"/>
+  <path d="M8 38h64M8 53h53M8 68h64" stroke="#ae9a88"/><rect x="60" y="10" width="16" height="14" rx="1" fill="#ead0ba"/>
+  <text x="8" y="19" font-family="monospace" font-size="11" fill="#884939">B / 02</text>
+ </g>
+ <g transform="translate(304 126) rotate(5 44 47)">
+  <rect width="86" height="98" rx="3" fill="#fff8e8" stroke="#a1b5bc"/>
+  <path d="M8 38h65M8 53h54M8 68h65" stroke="#9aabb0"/><path d="m60 15 5 5 10-10" fill="none" stroke="#507480" stroke-width="1.9"/>
+  <text x="8" y="19" font-family="monospace" font-size="11" fill="#526a79">C / 03</text>
+ </g>
+ <g font-family="Georgia,serif" font-style="italic" font-size="18" text-anchor="middle"><text x="83" y="253" fill="#365575">Inbox</text><text x="212" y="253" fill="#864c3c">Needs work</text><text x="344" y="253" fill="#395868">Cleared</text></g>
+</g>
+<g transform="translate(332 443) rotate(12 73 63)">
+ <rect x="5" y="8" width="143" height="112" rx="7" fill="#756052" opacity=".23"/>
+ <rect width="143" height="112" rx="7" fill="#f6e9d4" stroke="#b79989"/>
+ <path d="M15 19h113v74H15zM22 25h99v62H22z" fill="none" stroke="#9d5345" stroke-width="1.3"/>
+ <path d="M28 35h13v13H28zM103 35h13v13h-13zM28 64h13v13H28zM103 64h13v13h-13z" fill="none" stroke="#a25c48"/>
+ <text x="71" y="55" text-anchor="middle" font-family="monospace" font-weight="700" font-size="10" fill="#9b4b3b">DOCKET</text><text x="71" y="69" text-anchor="middle" font-family="monospace" font-size="9" fill="#9b4b3b">IN TRANSFER</text>
+</g>
+</svg>
