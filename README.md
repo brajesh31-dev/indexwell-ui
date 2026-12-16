@@ -102,9 +102,10 @@ The verified [Folder Index Rail v1.0.0 release](https://github.com/brajesh31-dev
 npm install @brajesh31-dev/folder-index-rail@1.0.0
 npm install @brajesh31-dev/review-triage-tray@1.0.0
 npm install @brajesh31-dev/revision-spine@1.0.0
+npm install @brajesh31-dev/label-press@1.0.0
 ```
 
-The [Review Triage Tray v1.0.0 release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/review-triage-tray-v1.0.0) provides its independent archive and checksum. So does the [Revision Spine v1.0.0 release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/revision-spine-v1.0.0).
+The [Review Triage Tray v1.0.0 release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/review-triage-tray-v1.0.0) provides its independent archive and checksum. So does the [Label Press v1.0.0 release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/label-press-v1.0.0). So does the [Revision Spine v1.0.0 release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/revision-spine-v1.0.0).
 
 Public npm is a separate channel and is not published by this project's workflows.
 
@@ -125,6 +126,7 @@ Check the folder with mouse, keyboard and a narrow emulated-touch viewport. Conf
 | --- | --- |
 | Runtime and document-state boundaries | [Architecture](docs/ARCHITECTURE.md) |
 | Focus, reachability, and reduced motion | [Accessibility](docs/ACCESSIBILITY.md) |
+| Measured loading and tested browsers | [Performance](docs/PERFORMANCE.md) · [Browser support](docs/BROWSER_SUPPORT.md) |
 | Browser verification and packaging | [Testing](docs/TESTING.md) · [Release](docs/RELEASE.md) |
 | Contribution workflow and behavior | [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) |
 | Support or private reporting | [Support](SUPPORT.md) · [Security](SECURITY.md) |
