@@ -129,7 +129,7 @@ The demo art is optional and separate from publishing packages. The public event
 | Use it without a package manager | Download the standalone module from its gallery card. |
 | Pin a package version | Use the documented scoped GitHub Packages command only after its corresponding release is verified. |
 | Install without registry setup | Use the checksummed GitHub Release archive once it is listed; install it with `npm install ./archive.tgz`. |
-| Start a new archive-themed project | Follow the [starter guide](TEMPLATE.md). The private root workspace is never an umbrella package. |
+| Start a new archive-themed project | [Use the repository template](https://github.com/brajesh31-dev/indexwell-ui/generate) or download the [checksummed starter ZIP](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/template-v1.0.0). Follow the [starter guide](TEMPLATE.md). The root workspace is not an umbrella package. |
 
 The verified [Folder Index Rail v1.0.0 release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/folder-index-rail-v1.0.0) includes the installable archive and its SHA-256 checksum. For GitHub Packages, configure the scope and authenticate using your own GitHub Packages credentials; do not commit them to the repository.
 
