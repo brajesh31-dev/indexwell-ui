@@ -55,8 +55,15 @@ jobs:
           archive="brajesh31-dev-folder-index-rail-$version.tgz"
           mkdir artifacts
           if gh release view "$tag" >/dev/null 2>&1; then
-            [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)" == "$VERIFIED_SHA" ]]
+            tag_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)"
+            [[ "$tag_sha" =~ ^[0-9a-f]{40}$ ]]
+            comparison="$(gh api "repos/$GITHUB_REPOSITORY/compare/$tag_sha...$VERIFIED_SHA" --jq .status)"
+            [[ "$comparison" == identical || "$comparison" == ahead ]]
             gh release download "$tag" --dir artifacts
+            # Only complete a partial release if the verified source packs to identical bytes.
+            repack="$(mktemp -d)"
+            npm pack ./components/folder-index-rail --pack-destination "$repack"
+            cmp "$repack/$archive" "artifacts/$archive"
           else
             npm pack ./components/folder-index-rail --pack-destination artifacts
             (cd artifacts && sha256sum "$archive" > SHA256SUMS.txt)
@@ -66,7 +73,7 @@ jobs:
           tar xOzf "artifacts/$archive" package/package.json | jq -e --arg name "$name" --arg version "$version" '.name==$name and .version==$version'
           if ! npm view "$name@$version" version --registry="$registry" >/dev/null 2>registry-error.txt; then
             grep -q E404 registry-error.txt || { cat registry-error.txt >&2; exit 1; }
-            npm publish "artifacts/$archive" --registry="$registry"
+            npm publish "./artifacts/$archive" --registry="$registry"
           fi
           expected="sha512-$(openssl dgst -sha512 -binary "artifacts/$archive" | base64 -w0)"
           for try in 1 2 3 4 5; do
