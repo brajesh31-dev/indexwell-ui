@@ -2,6 +2,10 @@
 
 Component versions are independent of gallery deployments and starter archives. A demo being present does not mean a version has been published to a registry.
 
+## Reference Ledger 1.0.0
+
+[Verified GitHub Release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/reference-ledger-v1.0.0) and scoped GitHub Packages artifact. Preview a relationship, explicitly link or unlink records, and undo the latest edit. Previewing never mutates committed links.
+
 ## Label Press 1.0.0
 
 [Verified GitHub Release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/label-press-v1.0.0) and scoped GitHub Packages artifact. Apply and remove controlled labels, preserve identity, and undo the last edit.
