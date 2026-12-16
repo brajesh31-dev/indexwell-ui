@@ -1,6 +1,6 @@
 # Use Indexwell as a starter
 
-Start from the [Indexwell UI repository](https://github.com/brajesh31-dev/indexwell-ui) and choose **Use this template**, or use the checksummed starter ZIP when published. This is the source of the gallery, tests, examples and deployment configuration. It is not an installable umbrella runtime package. To embed a single control in an existing product, use its standalone module or scoped GitHub package instead.
+Start from the [Indexwell UI repository](https://github.com/brajesh31-dev/indexwell-ui) and choose **Use this template**, or download the [checksummed starter ZIP](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/template-v1.0.0). This is the source of the gallery, tests, examples and deployment configuration. It is not an installable umbrella runtime package. To embed a single control in an existing product, use its standalone module or scoped GitHub package instead.
 
 ## Contents
 
