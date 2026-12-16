@@ -1,0 +1,77 @@
+name: Release Folder Index Rail
+on:
+  workflow_dispatch:
+    inputs:
+      verified_sha:
+        description: Exact main SHA with passing hosted gates and matching Pages
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: indexwell-folder-index-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'brajesh31-dev/indexwell-ui' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+      packages: write
+      issues: read
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERIFIED_SHA: ${{ inputs.verified_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .node-version
+          registry-url: https://npm.pkg.github.com
+          scope: '@brajesh31-dev'
+      - name: Verify exact source and public Pages gates
+        run: |
+          [[ "$VERIFIED_SHA" =~ ^[0-9a-f]{40}$ && "$GITHUB_SHA" == "$VERIFIED_SHA" ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" == "$VERIFIED_SHA" ]]
+          for f in quality.yml codeql.yml security.yml pages.yml; do
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$f/runs?head_sha=$VERIFIED_SHA&branch=main&per_page=5" --jq '.workflow_runs[0].conclusion')" == success ]]
+          done
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/branches?per_page=2" --jq length)" == 1 ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=1" --jq length)" == 0 ]]
+          [[ "$(curl -fsSL "https://brajesh31-dev.github.io/indexwell-ui/revision.txt")" == "$VERIFIED_SHA" ]]
+      - name: Publish the immutable package and verify the registry
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          registry=https://npm.pkg.github.com
+          name=@brajesh31-dev/folder-index-rail
+          version="$(node -p 'require("./components/folder-index-rail/package.json").version')"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="folder-index-rail-v$version"
+          archive="brajesh31-dev-folder-index-rail-$version.tgz"
+          mkdir artifacts
+          if gh release view "$tag" >/dev/null 2>&1; then
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)" == "$VERIFIED_SHA" ]]
+            gh release download "$tag" --dir artifacts
+          else
+            npm pack ./components/folder-index-rail --pack-destination artifacts
+            (cd artifacts && sha256sum "$archive" > SHA256SUMS.txt)
+            gh release create "$tag" "artifacts/$archive" artifacts/SHA256SUMS.txt --target "$VERIFIED_SHA" --generate-notes --title "Folder Index Rail v$version"
+          fi
+          (cd artifacts && sha256sum -c SHA256SUMS.txt)
+          tar xOzf "artifacts/$archive" package/package.json | jq -e --arg name "$name" --arg version "$version" '.name==$name and .version==$version'
+          if ! npm view "$name@$version" version --registry="$registry" >/dev/null 2>registry-error.txt; then
+            grep -q E404 registry-error.txt || { cat registry-error.txt >&2; exit 1; }
+            npm publish "artifacts/$archive" --registry="$registry"
+          fi
+          expected="sha512-$(openssl dgst -sha512 -binary "artifacts/$archive" | base64 -w0)"
+          for try in 1 2 3 4 5; do
+            seen="$(npm view "$name@$version" dist.integrity --registry="$registry" 2>/dev/null || true)"
+            [[ "$seen" != "$expected" ]] || exit 0
+            sleep 5
+          done
+          exit 1
