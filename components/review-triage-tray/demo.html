@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Triage Tray · Indexwell UI</title>
+<meta name="description" content="Route editorial dockets through Inbox, Needs work and Cleared with a touch drag or a native move control.">
+<meta name="author" content="Brajesh Kumar (brajesh31 / brajesh31-dev)">
+<link rel="canonical" href="https://brajesh31-dev.github.io/indexwell-ui/components/review-triage-tray/demo.html">
+<meta property="og:title" content="Review Triage Tray | Indexwell UI">
+<meta property="og:image" content="https://brajesh31-dev.github.io/indexwell-ui/components/review-triage-tray/demo-assets/gallery.svg">
+<meta property="og:image:alt" content="Three pale enamel routing bins hold numbered editorial dockets and a terracotta transfer stamp.">
+<script type="module" src="./index.js"></script>
+<style>
+:root{font:15px/1.5 system-ui,sans-serif;color-scheme:light;color:#293044;background:#edf1f1}*{box-sizing:border-box}body{margin:0}
+main{width:min(1050px,100% - 42px);margin:auto;padding:19px 0 32px}a{color:#364b72;text-underline-offset:3px}a:focus-visible{outline:2px solid #944837;outline-offset:3px}
+header{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #c8d6dc;padding-bottom:10px;font:700 .68rem/1.4 ui-monospace,monospace;letter-spacing:.10em}
+.lead{display:grid;grid-template-columns:1.7fr 1fr;align-items:end;gap:17px;padding:22px 0}.lead h1{font:italic 400 clamp(37px,5vw,64px)/.95 Georgia,serif;letter-spacing:-.05em;margin:0}.lead p{color:#556272;margin:4px 0 0;max-width:38ch}
+footer{border-top:1px solid #cbd7dd;margin-top:17px;padding-top:10px;color:#556272;font-size:.82rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){main{width:calc(100% - 26px);padding-top:13px}.lead{display:block;padding:17px 0}.lead p{margin-top:11px}}
+</style>
+<main>
+<header><a href="../../">INDEXWELL UI</a><span>ARCHIVE TOOLS / 03</span><a href="./README.md">API guide ↗</a></header>
+<section class="lead"><h1>Route the review docket.</h1><p>Move each item to the bin that matches its editing state. A route remains provisional until you release.</p></section>
+<iw-review-triage-tray></iw-review-triage-tray>
+<footer><span>Drag by the stamp · Move list · Undo</span><a href="./index.js" download="review-triage-tray.js">Download standalone JS ↓</a></footer>
+</main>
+<script type="module">
+await customElements.whenDefined('iw-review-triage-tray');
+document.querySelector('iw-review-triage-tray').records=[
+ {id:'margin-check',title:'Margin check',subtitle:'A / 01 · Field guide folios',lane:'inbox'},
+ {id:'proof-corrections',title:'Proof corrections',subtitle:'B / 02 · Second impression',lane:'needs-work'},
+ {id:'cover-credit',title:'Cover credit',subtitle:'C / 03 · Attribution approved',lane:'cleared'}
+];
+</script>
+</html>
