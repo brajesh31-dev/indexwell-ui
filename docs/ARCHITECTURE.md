@@ -9,12 +9,13 @@ Indexwell UI is a light archival interface: controls should reveal filing struct
 - [Boundaries between host and component](#boundaries-between-host-and-component)
 - [Design a new interaction](#design-a-new-interaction)
 - [Build and distribution boundary](#build-and-distribution-boundary)
+- [Review routing uses committed records](#review-routing-uses-committed-records)
 
 ## Repository layers
 
 | Layer | Source boundary | Responsibility |
 | --- | --- | --- |
-| Component | `components/folder-index-rail/` | Custom element behavior, semantics, styles, and independently usable entry point |
+| Component | `components/folder-index-rail/`, `components/review-triage-tray/` | Custom element behavior, semantics, styles, and independently usable entry point |
 | Demo | Component-local example and assets | Folder names, illustrations, and a useful example of how a host reacts to selection |
 | Gallery | Repository entry page | Discover the control, read its purpose, and open its standalone example |
 | Tools and documentation | Repository root and `docs/` | Verify the source, explain the integration, and prepare reproducible distribution |
@@ -59,3 +60,8 @@ A new control needs its own example, documented public surface, and an automated
 ## Build and distribution boundary
 
 Test the browser artifact from a local HTTP server before testing the hosted copy. If an installer or registry package is introduced, verify its independently imported runtime, declarations if supplied, usage instructions, and license from the actual archive. Do not infer that a gallery deployment publishes a registry package. The [release guide](RELEASE.md) describes the separate evidence required for each channel.
+
+
+## Review routing uses committed records
+
+The tray's lane lists describe one defensive collection of stable record IDs. A paper-drag preview describes the possible destination but does not itself move a record, notify the host, or persist a new value. A valid drop or native move emits one user change with the original and destination lane. An undo restores the previous lane without replacing the record's identity. The host application owns persistence, permission checks, and conflict resolution for multi-user review.
