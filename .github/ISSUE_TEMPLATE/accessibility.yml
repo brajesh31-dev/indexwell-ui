@@ -1,0 +1,22 @@
+name: Accessibility barrier
+description: Report a keyboard, touch, motion, or assistive technology barrier.
+title: "[Accessibility]: "
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Component and route
+    validations:
+      required: true
+  - type: input
+    id: input
+    attributes:
+      label: Platform, browser, input method, and assistive technology if used
+    validations:
+      required: true
+  - type: textarea
+    id: effect
+    attributes:
+      label: Task you tried, where you got stuck, and what would let you continue
+    validations:
+      required: true
