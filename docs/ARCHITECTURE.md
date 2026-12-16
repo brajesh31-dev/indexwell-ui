@@ -14,6 +14,7 @@ Indexwell UI is a light archival interface: controls should reveal filing struct
 - [Labels belong to a stable record](#labels-belong-to-a-stable-record)
 - [Reference previews are not saved links](#reference-previews-are-not-saved-links)
 - [Shortlist edits are separate from handoff](#shortlist-edits-are-separate-from-handoff)
+- [Citation formatting and copying are separate](#citation-formatting-and-copying-are-separate)
 
 ## Repository layers
 
@@ -103,3 +104,22 @@ flowchart LR
 ```
 
 A handoff never uploads, downloads, or authorizes access on its own. A host that exports files should resolve the supplied IDs against its own current permissions and document inventory, and report any records that were removed or became unavailable.
+
+
+## Citation formatting and copying are separate
+
+Citation Slip accepts host-supplied bibliographic metadata. Its three output formats produce plain text, not executable markup or a network request. Optional URLs must be HTTP or HTTPS; when a record lacks a usable URL, the format cannot create a link target from it. The supported formats are project conventions, not formal APA, Chicago, or MLA compliance.
+
+```mermaid
+flowchart LR
+  Record["Host record metadata"] --> Normalize["Normalize fields and optional HTTP(S) URL"]
+  Format["Native format selection"] --> Text["Format the current reference as text"]
+  Normalize --> Text
+  Text --> Preview["Readonly, selectable preview"]
+  Copy["Explicit Copy citation"] --> Clipboard{"Clipboard accepted?"}
+  Preview --> Clipboard
+  Clipboard -->|Yes| Receipt["Copy success for the captured text"]
+  Clipboard -->|No| Manual["Select text and explain manual copy"]
+```
+
+Changing a format is not a copy operation. A host may use `citationslipformatchange` to update surrounding UI and `citationslipcopy` to reflect a successful copy, but should not automatically send citation text to a backend. A manual selection remains usable even if the clipboard is inaccessible and is not reported as a successful copy.
