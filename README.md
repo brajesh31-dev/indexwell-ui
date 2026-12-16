@@ -106,9 +106,10 @@ npm install @brajesh31-dev/review-triage-tray@1.0.0
 npm install @brajesh31-dev/revision-spine@1.0.0
 npm install @brajesh31-dev/label-press@1.0.0
 npm install @brajesh31-dev/reference-ledger@1.0.0
+npm install @brajesh31-dev/archive-selection-basket@1.0.0
 ```
 
-A checksum and installable tarball are available for every released component: [Folder Index Rail](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/folder-index-rail-v1.0.0), [Review Triage Tray](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/review-triage-tray-v1.0.0), [Revision Spine](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/revision-spine-v1.0.0), [Label Press](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/label-press-v1.0.0), and [Reference Ledger](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/reference-ledger-v1.0.0).
+A checksum and installable tarball are available for every released component: [Folder Index Rail](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/folder-index-rail-v1.0.0), [Review Triage Tray](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/review-triage-tray-v1.0.0), [Revision Spine](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/revision-spine-v1.0.0), [Label Press](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/label-press-v1.0.0), [Reference Ledger](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/reference-ledger-v1.0.0), and [Archive Selection Basket](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/archive-selection-basket-v1.0.0).
 
 Public npm is a separate channel and is not published by this project's workflows.
 
