@@ -14,6 +14,7 @@ Use the standalone component demos to verify what a visitor can do. A successful
 - [Citation Slip scenarios](#citation-slip-scenarios)
 - [Shelf Date Span scenarios](#shelf-date-span-scenarios)
 - [Edition Proof scenarios](#edition-proof-scenarios)
+- [Finding Aid Search scenarios](#finding-aid-search-scenarios)
 - [Check presentation and assets](#check-presentation-and-assets)
 - [Record a reproducible result](#record-a-reproducible-result)
 
@@ -107,3 +108,10 @@ Brush across a different span and press Escape before releasing; the old draft m
 After building the staged gallery, use `node scripts/edition-proof-browser.mjs`. Compare a fixture with one unchanged field, one removed field, one addition, and fields that changed from or to empty text. The source arrays and compared rows must remain the same when filtering to changes. Assert that Before and After are column headers, and activate Next difference with the keyboard to verify focus reaches a changed field.
 
 At 390 CSS px, use touch to toggle changes-only and verify the accepted state under reduced motion. A host-provided field containing angle brackets should remain literal text. The test covers field-level behavior, not document parsing or diffs inside paragraphs.
+
+
+## Finding Aid Search scenarios
+
+After staging the gallery, run `node scripts/finding-aid-search-browser.mjs`. Use a full title and an accent-insensitive query; then select a record type and verify the surviving results. A blank or empty-result state needs a readable explanation, not an inert blank region. Press Enter with focus on the search field and verify no record was opened. Activate a result by keyboard and verify the caller receives one record ID without a browser navigation.
+
+Repeat with touch, reduced motion, and a narrow viewport. Supply a host label that looks like markup and verify it stays plain text. The local ranking tests cover a bounded catalog, not remote search quality for a production index.
