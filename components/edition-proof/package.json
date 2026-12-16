@@ -1,0 +1,40 @@
+{
+  "name": "@brajesh31-dev/edition-proof",
+  "version": "1.0.0",
+  "description": "Field-by-field comparison of two archive editions from Indexwell UI.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "sideEffects": [
+    "./index.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/indexwell-ui.git",
+    "directory": "components/edition-proof"
+  },
+  "homepage": "https://brajesh31-dev.github.io/indexwell-ui/components/edition-proof/demo.html",
+  "keywords": [
+    "web-components",
+    "archive",
+    "edition-comparison",
+    "editorial",
+    "indexwell-ui"
+  ]
+}
