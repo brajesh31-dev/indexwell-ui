@@ -15,6 +15,7 @@ Indexwell should be usable when the folder effect is shortened, when pointer inp
 - [Link records without drawing](#link-records-without-drawing)
 - [Build and hand off a shortlist](#build-and-hand-off-a-shortlist)
 - [Copy a citation without a clipboard permission](#copy-a-citation-without-a-clipboard-permission)
+- [Change a date window without brushing](#change-a-date-window-without-brushing)
 
 ## Folder Index Rail review
 
@@ -92,3 +93,10 @@ Citation Slip names the format selector and the readonly citation field separate
 Use **Copy citation** for an intentional clipboard write. If the browser refuses it, keep the text visible and provide **Select citation** plus a plain-language instruction to use the system Copy command. A manual selection is not a verified clipboard write. Do not notify surrounding UI that a copy succeeded in that state.
 
 Read the result at narrow widths with long titles and when optional metadata is absent. With reduced motion enabled, the citation and status should settle immediately without changing any text or keyboard action. Require a keyboard path through both the successful-copy and manual-selection cases.
+
+
+## Change a date window without brushing
+
+Shelf Date Span provides native fields for the starting and ending dates. Their display can follow the browser's locale even though the programmatic values remain `YYYY-MM-DD`. Users must be able to narrow, apply, and reset a window with those fields and named buttons. The pointer brush is an additional action, not a requirement for reaching a particular date.
+
+Show the draft and applied window distinctly. A preview count should not appear to confirm a filter before **Apply date span** is activated. When the start falls after the end, describe the problem in text and retain the previously applied results. Do not rearrange dates silently to make them valid. Test cancellation and repeated input without relying on color or motion to distinguish the committed state.
