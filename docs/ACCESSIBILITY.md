@@ -14,6 +14,7 @@ Indexwell should be usable when the folder effect is shortened, when pointer inp
 - [Read and edit record labels](#read-and-edit-record-labels)
 - [Link records without drawing](#link-records-without-drawing)
 - [Build and hand off a shortlist](#build-and-hand-off-a-shortlist)
+- [Copy a citation without a clipboard permission](#copy-a-citation-without-a-clipboard-permission)
 
 ## Folder Index Rail review
 
@@ -82,3 +83,12 @@ An available record is a native checkbox named by its title. The basket shows th
 When the basket is full, keep selected records removable and explain why more cannot be added. Do not use a transient toast as the only explanation; the count and capacity reason should remain legible after animation settles. A handoff is a separate action from editing a shortlist. Keep it unavailable when there is nothing to hand off.
 
 At a narrow viewport, verify both the record list and the basket remain readable without horizontal scrolling. With reduced motion, the same checked state, count, selected order, and handoff remain available without movement. When extending the artwork, preserve checkbox labels and focus outlines rather than making the illustrated slips the only interactive surface.
+
+
+## Copy a citation without a clipboard permission
+
+Citation Slip names the format selector and the readonly citation field separately. Choose a format using the native selector, then read or select the result. The choices should change only the text. Avoid moving focus, claiming success, or writing to the clipboard during format selection.
+
+Use **Copy citation** for an intentional clipboard write. If the browser refuses it, keep the text visible and provide **Select citation** plus a plain-language instruction to use the system Copy command. A manual selection is not a verified clipboard write. Do not notify surrounding UI that a copy succeeded in that state.
+
+Read the result at narrow widths with long titles and when optional metadata is absent. With reduced motion enabled, the citation and status should settle immediately without changing any text or keyboard action. Require a keyboard path through both the successful-copy and manual-selection cases.
