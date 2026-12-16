@@ -78,14 +78,21 @@
    <figure><img src="./components/reference-ledger/demo-assets/gallery.svg" width="540" height="720" loading="lazy" alt="A ruled paper ledger joins a source docket to its reference card with a cobalt line and copper anchoring dots"></figure>
    <div class="words"><span class="eyebrow">05 / RELATED RECORDS</span><h2>Reference Ledger</h2>
    <p>Connect a source document to a related record. Preview the relation, commit it explicitly, and undo or unlink without losing either record.</p>
-   <nav class="actions" aria-label="Use Reference Ledger"><a class="primary" href="./components/reference-ledger/demo.html">Try linking records ↗</a><a href="./components/reference-ledger/README.md">API guide</a><a href="./components/reference-ledger/index.js" download="reference-ledger.js">Download JS</a></nav></div>
+   <nav class="actions" aria-label="Use Reference Ledger"><a class="primary" href="./components/reference-ledger/demo.html">Try linking records ↗</a><a href="./components/reference-ledger/README.md">API guide</a><a href="./components/reference-ledger/index.js" download="reference-ledger.js">Download JS</a></nav>
+   <div class="install" aria-label="Reference Ledger GitHub Packages install command">
+    <p class="eyebrow">GITHUB PACKAGES</p>
+    <code id="reference-ledger-install" tabindex="0">npm install @brajesh31-dev/reference-ledger@1.0.0</code>
+    <button type="button" id="copy-reference-ledger" hidden>Copy reference install command</button>
+    <p role="status" id="copy-reference-ledger-status"></p>
+    <a href="https://github.com/brajesh31-dev/indexwell-ui/releases/tag/reference-ledger-v1.0.0">Reference release and checksum ↗</a>
+   </div></div>
   </article>
  </section>
  <nav class="info" aria-label="Project documentation"><a href="./README.md">Quick start</a><a href="./docs/ARCHITECTURE.md">Architecture</a><a href="./docs/ACCESSIBILITY.md">Accessibility</a><a href="./SUPPORT.md">Support</a></nav>
  <footer class="foot"><span>Original code by <a href="https://github.com/brajesh31-dev">Brajesh Kumar</a> · <a href="./LICENSE">MIT</a></span><span>Indexwell UI / brajesh31</span></footer>
 </main>
 <script type="module">
-for(const name of ['folder-index','review-triage','revision-spine','label-press']){
+for(const name of ['folder-index','review-triage','revision-spine','label-press','reference-ledger']){
  const button=document.getElementById('copy-'+name), command=document.getElementById(name+'-install');
  const status=document.getElementById('copy-'+name+'-status');
 button.hidden=false;
