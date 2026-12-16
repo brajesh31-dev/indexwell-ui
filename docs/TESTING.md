@@ -8,6 +8,7 @@ Use the standalone component demos to verify what a visitor can do. A successful
 - [Test the interaction contract](#test-the-interaction-contract)
 - [Review Triage Tray scenarios](#review-triage-tray-scenarios)
 - [Revision Spine scenarios](#revision-spine-scenarios)
+- [Label Press scenarios](#label-press-scenarios)
 - [Check presentation and assets](#check-presentation-and-assets)
 - [Record a reproducible result](#record-a-reproducible-result)
 
@@ -51,6 +52,10 @@ Run `node scripts/triage-browser.mjs` after building the staged site. The browse
 ## Revision Spine scenarios
 
 Run `node scripts/revision-browser.mjs` with a staged gallery. Test the unchanged committed ID during a scrub, one event at release, Escape without an event, and Home/End keyboard bounds. Use the native slider in a narrow reduced-motion context and verify that the detail shows the committed entry. Set the source records in a separate test to confirm short labels and unusual punctuation are rendered as text.
+
+## Label Press scenarios
+
+Run `node scripts/label-press-browser.mjs`. Use keyboard and touch to apply and remove a label, check its toggle and current-label list, then undo. Switch the record through the public property and confirm that the previous record’s labels and undo state cannot leak across. Reduced motion may shorten the stamp effect but should not change the resulting IDs, announcement, or focus.
 
 ## Check presentation and assets
 
