@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revision Spine · Indexwell UI</title>
+<meta name="description" content="Scrub a bound review register, preview earlier edits without losing your place, and inspect a revision's date and changes.">
+<meta name="author" content="Brajesh Kumar (brajesh31 / brajesh31-dev)">
+<link rel="canonical" href="https://brajesh31-dev.github.io/indexwell-ui/components/revision-spine/demo.html">
+<meta property="og:title" content="Revision Spine | Indexwell UI">
+<meta property="og:image" content="https://brajesh31-dev.github.io/indexwell-ui/components/revision-spine/demo-assets/gallery.svg">
+<meta property="og:image:alt" content="An open pale-blue revision register with a copper spine marker and three dated index tabs.">
+<script type="module" src="./index.js"></script>
+<style>
+:root{font:15px/1.5 system-ui,sans-serif;color-scheme:light;color:#293044;background:#edf1f1}*{box-sizing:border-box}body{margin:0}
+main{width:min(1050px,100% - 42px);margin:auto;padding:19px 0 32px}a{color:#364b72;text-underline-offset:3px}a:focus-visible{outline:2px solid #944837;outline-offset:3px}
+header{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #c8d6dc;padding-bottom:10px;font:700 .68rem/1.4 ui-monospace,monospace;letter-spacing:.10em}
+.lead{display:grid;grid-template-columns:1.7fr 1fr;align-items:end;gap:17px;padding:22px 0}.lead h1{font:italic 400 clamp(37px,5vw,64px)/.95 Georgia,serif;letter-spacing:-.05em;margin:0}.lead p{color:#556272;margin:4px 0 0;max-width:38ch}
+footer{border-top:1px solid #cbd7dd;margin-top:17px;padding-top:10px;color:#556272;font-size:.82rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){main{width:calc(100% - 26px);padding-top:13px}.lead{display:block;padding:17px 0}.lead p{margin-top:11px}}
+</style>
+<main>
+<header><a href="../../">INDEXWELL UI</a><span>ARCHIVE TOOLS / 04</span><a href="./README.md">API guide ↗</a></header>
+<section class="lead"><h1>Read the document lineage.</h1><p>Open the field guide's bound revision register. Scrub older versions to see what changed before committing your place.</p></section>
+<iw-revision-spine></iw-revision-spine>
+<footer><span>Scrub to preview · Release to select · Escape to restore</span><a href="./index.js" download="revision-spine.js">Download standalone JS ↓</a></footer>
+</main>
+<script type="module">
+await customElements.whenDefined('iw-revision-spine');
+document.querySelector('iw-revision-spine').revisions=[
+ {id:'first-proof',label:'First proof',date:'14 Feb 2026',summary:'The first impression established the field guide’s page grid and the sequence of map insets.',
+  changes:['Introduced a two-column caption measure.','Added the coastal route inset to folio 3.','Flagged the back cover for a registration check.']},
+ {id:'registration',label:'Registration pass',date:'19 Feb 2026',summary:'The press correction brought the two ink passes back into register.',
+  changes:['Aligned the indigo and copper registration marks.','Reduced the dense hatch on the trailhead illustration.','Moved the short coast caption below the scale rule.']},
+ {id:'sign-off',label:'Editor sign-off',date:'24 Feb 2026',summary:'The editor signed off on copy, map order, and the source credits.',
+  changes:['Reconciled route names with the field notes.','Approved image credits and the cover credit line.','Marked the second-edition proof ready to archive.']}
+];
+</script>
+</html>
