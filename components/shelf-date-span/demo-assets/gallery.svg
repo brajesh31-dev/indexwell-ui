@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="720" viewBox="0 0 540 720">
+<title>A ruled paper calendar with a cobalt date window over three months of archive slips.</title>
+<defs><pattern id="fiber" width="24" height="31" patternUnits="userSpaceOnUse"><path d="M2 13h8m7 7h5m-14 6h4" stroke="#9ea792" stroke-width=".55" opacity=".28"/></pattern><pattern id="ticks" width="12" height="21" patternUnits="userSpaceOnUse"><path d="M.5 2v11m6 2v5" stroke="#718b9e" stroke-width=".6"/></pattern></defs>
+<path d="M0 0h540v720H0z" fill="#e8ede3"/><path d="M25 64h490v593H25z" fill="url(#fiber)" stroke="#c1cabd"/>
+<path d="M42 112h456m-456 508h456" stroke="#b8c5b9"/>
+<g fill="#42607e" font-family="monospace" font-size="12" letter-spacing="1.5"><text x="40" y="98">INDEXWELL / SHELF CALENDAR</text><text x="40" y="643">DATE SPAN / INCLUSIVE ARCHIVE WINDOW</text></g>
+<g transform="translate(61 180) rotate(-8 209 204)">
+ <rect x="8" y="11" width="411" height="384" rx="4" fill="#647971" opacity=".22"/>
+ <rect width="411" height="384" rx="4" fill="#f6ebce" stroke="#b5b499"/><rect width="411" height="384" rx="4" fill="url(#fiber)"/>
+ <path d="M17 66h376m-376 261h376" stroke="#c4c7b0"/>
+ <text x="19" y="29" fill="#506a86" font-size="11" letter-spacing="1" font-family="monospace">ARCHIVE CALENDAR / INCLUSIVE DAYS</text>
+ <text x="19" y="55" fill="#344b66" font-size="26" font-family="Georgia,serif" font-style="italic">Brush a date window.</text>
+ <rect x="19" y="97" width="373" height="120" rx="5" fill="#e9eee5" stroke="#a7bac2"/>
+ <path d="M30 138h349v28H30z" fill="url(#ticks)"/>
+ <path d="M30 163h350m-350 13h350" stroke="#a6b9be"/>
+ <rect x="114" y="126" width="175" height="42" rx="2" fill="#a8c2d7" fill-opacity=".83"/>
+ <path d="M114 121v51m175-51v51" stroke="#3d628d" stroke-width="2.8"/>
+ <g fill="#3e638d"><circle cx="114" cy="124" r="3.8"/><circle cx="289" cy="124" r="3.8"/></g>
+ <g fill="#476983" font-family="monospace" font-size="9"><text x="32" y="190">03 FEB</text><text x="192" y="190">MAR</text><text x="341" y="190">21 APR</text></g>
+ <rect x="20" y="238" width="164" height="52" fill="#fff8e4" stroke="#b1b7ab"/><rect x="204" y="238" width="164" height="52" fill="#fff8e4" stroke="#b1b7ab"/>
+ <g fill="#476880" font-family="monospace" font-size="9"><text x="33" y="255">WINDOW START</text><text x="217" y="255">WINDOW END</text></g>
+ <g fill="#344c66" font-family="Georgia,serif" font-size="21" font-style="italic"><text x="33" y="279">14 February</text><text x="217" y="279">17 March</text></g>
+ <rect x="20" y="338" width="145" height="27" rx="3" fill="#477099" stroke="#3f6388"/>
+ <text x="36" y="355" fill="#fff9e7" font-size="10" font-family="sans-serif" font-weight="700">Apply date span</text>
+</g>
+<g transform="translate(246 468) rotate(12 101 68)">
+ <rect x="6" y="9" width="208" height="132" rx="3" fill="#657d81" opacity=".18"/>
+ <rect width="208" height="132" rx="3" fill="#fdf5dc" stroke="#a6b4ad"/>
+ <path d="M11 13v106m8-80h178m-178 31h178m-178 30h178" stroke="#b8c7bc"/>
+ <text x="20" y="25" fill="#4b6780" font-family="monospace" font-size="10" letter-spacing=".6">DATED RECORDS / 03</text>
+ <g fill="#435a72" font-family="sans-serif" font-size="11"><text x="20" y="59">Press docket</text><text x="20" y="88">Route map</text><text x="20" y="117">Margin proofs</text></g>
+ <g fill="#5a7584" font-family="monospace" font-size="9"><text x="148" y="58">14 FEB</text><text x="148" y="87">02 MAR</text><text x="148" y="116">17 MAR</text></g>
+</g>
+</svg>
