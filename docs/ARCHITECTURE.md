@@ -15,6 +15,7 @@ Indexwell UI is a light archival interface: controls should reveal filing struct
 - [Reference previews are not saved links](#reference-previews-are-not-saved-links)
 - [Shortlist edits are separate from handoff](#shortlist-edits-are-separate-from-handoff)
 - [Citation formatting and copying are separate](#citation-formatting-and-copying-are-separate)
+- [Date previews do not apply filters](#date-previews-do-not-apply-filters)
 
 ## Repository layers
 
@@ -123,3 +124,22 @@ flowchart LR
 ```
 
 Changing a format is not a copy operation. A host may use `citationslipformatchange` to update surrounding UI and `citationslipcopy` to reflect a successful copy, but should not automatically send citation text to a backend. A manual selection remains usable even if the clipboard is inaccessible and is not reported as a successful copy.
+
+
+## Date previews do not apply filters
+
+Shelf Date Span compares validated civil dates, not timestamps. A record dated on either boundary is included. Convert timestamps into the host application's intended calendar and time zone before passing them to the component; do not turn a local date into UTC midnight and assume that neighboring time zones will display the same day.
+
+```mermaid
+flowchart LR
+  Brush["Captured pointer brush"] --> Draft["Provisional date window"]
+  Fields["Native start and end fields"] --> Draft
+  Brush -->|Escape / cancel| Restore["Restore the previous draft"]
+  Draft --> Preview["Preview count and matching records"]
+  Draft --> Apply["Explicit Apply"]
+  Apply --> Valid{"Usable inclusive range?"}
+  Valid -->|Yes| Committed["Committed dates and accepted results"]
+  Valid -->|No| Error["Keep prior applied range; explain the invalid input"]
+```
+
+A dashboard should update its own results when it receives `shelfdatespanchange`, not on every pointer move. Keep pagination, record permissions, storage and network requests in the host. Use the component for a compact working set, not as a query engine for an entire archive.
