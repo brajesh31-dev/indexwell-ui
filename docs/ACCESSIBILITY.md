@@ -11,6 +11,7 @@ Indexwell should be usable when the folder effect is shortened, when pointer inp
 - [Limits of current evidence](#limits-of-current-evidence)
 - [Route a record without dragging](#route-a-record-without-dragging)
 - [Browse revisions without scrubbing](#browse-revisions-without-scrubbing)
+- [Read and edit record labels](#read-and-edit-record-labels)
 
 ## Folder Index Rail review
 
@@ -60,3 +61,8 @@ In Review Triage Tray, every record has a labeled move control in addition to it
 ## Browse revisions without scrubbing
 
 Revision Spine provides labeled Previous and Next buttons and a native revision slider as alternatives to direct scrubbing. The rail supports arrows and Home/End. Scrubbing previews a possible revision; Escape cancels without an announcement of a changed selection. Keep revision labels distinct and readable, and include the date and change summary in text. Reduced motion changes the transition, not which revision is selected.
+
+
+## Read and edit record labels
+
+Label Press uses named native toggles with pressed state, a separate current-label list, and an Undo button. Focus stays on the activated label; the committed result is announced separately. The stamp effect should never be the only sign that a label is applied. Use concise labels that remain distinguishable with the record hidden, and check that keyboard and touch users can undo the same last action.
