@@ -12,6 +12,11 @@ async function open(options){
   const page=await (await browser.newContext(options)).newPage();
   page.on('pageerror',e=>errors.push(e.message));
   assert((await page.goto(base))?.ok());
+  if(options.permissions?.includes('clipboard-read')){
+    await page.getByRole('button',{name:'Copy label install command',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('#copy-label-press-status')?.textContent==='Install command copied.');
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npm install @brajesh31-dev/label-press@1.0.0');
+  }
   await page.getByRole('link',{name:/Try the label press/}).click();
   await page.evaluate(()=>customElements.whenDefined('iw-label-press'));
   const press=page.locator('iw-label-press');
@@ -24,7 +29,7 @@ async function open(options){
 try{
   for(let i=0;;i++){try{if((await fetch(base)).ok)break;}catch(e){if(i===49)throw e;}if(i===49)throw Error('No preview server');await new Promise(r=>setTimeout(r,70));}
   browser=await chromium.launch({executablePath:process.env.INDEXWELL_CHROMIUM||undefined,args:['--no-sandbox']});
-  const {press,value,events}=await open({viewport:{width:1360,height:1000}});
+  const {press,value,events}=await open({viewport:{width:1360,height:1000},permissions:['clipboard-read','clipboard-write']});
   const stamp=press.getByRole('button',{name:'Source verified',exact:true});
   const undo=press.getByRole('button',{name:'Undo last action',exact:true});
   const current=press.getByRole('region',{name:'Current labels',exact:true});
