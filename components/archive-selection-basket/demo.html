@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archive Selection Basket · Indexwell UI</title>
+<meta name="description" content="Build an ordered shortlist of archival documents with native checkboxes, a visible capacity, and an explicit handoff.">
+<meta name="author" content="Brajesh Kumar (brajesh31 / brajesh31-dev)">
+<link rel="canonical" href="https://brajesh31-dev.github.io/indexwell-ui/components/archive-selection-basket/demo.html">
+<meta property="og:title" content="Archive Selection Basket | Indexwell UI">
+<meta property="og:image" content="https://brajesh31-dev.github.io/indexwell-ui/components/archive-selection-basket/demo-assets/gallery.svg">
+<meta property="og:image:alt" content="Three editorial paper slips sit in a pale-blue sorting basket beside a numbered capacity ticket.">
+<script type="module" src="./index.js"></script>
+<style>
+:root{font:15px/1.5 system-ui,sans-serif;color-scheme:light;color:#293044;background:#edf1f1}*{box-sizing:border-box}body{margin:0}
+main{width:min(1050px,100% - 42px);margin:auto;padding:19px 0 32px}a{color:#364b72;text-underline-offset:3px}a:focus-visible{outline:2px solid #944837;outline-offset:3px}
+header{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #c8d6dc;padding-bottom:10px;font:700 .68rem/1.4 ui-monospace,monospace;letter-spacing:.10em}
+.lead{display:grid;grid-template-columns:1.7fr 1fr;align-items:end;gap:17px;padding:22px 0}.lead h1{font:italic 400 clamp(37px,5vw,64px)/.95 Georgia,serif;letter-spacing:-.05em;margin:0}.lead p{color:#556272;margin:4px 0 0;max-width:40ch}
+.handoff-note{font-size:.83rem;color:#475f72;margin:10px 0 0;overflow-wrap:anywhere}.handoff-note:empty{display:none}
+footer{border-top:1px solid #cbd7dd;margin-top:17px;padding-top:10px;color:#556272;font-size:.82rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){main{width:calc(100% - 26px);padding-top:13px}.lead{display:block;padding:17px 0}.lead p{margin-top:11px}}
+</style>
+<main>
+<header><a href="../../">INDEXWELL UI</a><span>ARCHIVE TOOLS / 07</span><a href="./README.md">API guide ↗</a></header>
+<section class="lead"><h1>Build the review basket.</h1><p>Choose up to three records in the order a reviewer should open them. Hand off only when the shortlist is ready.</p></section>
+<iw-archive-selection-basket capacity="3"></iw-archive-selection-basket>
+<p class="handoff-note" aria-label="Demo handoff receipt"></p>
+<footer><span>Choose · Remove · Undo · Hand off</span><a href="./index.js" download="archive-selection-basket.js">Download standalone JS ↓</a></footer>
+</main>
+<script type="module">
+await customElements.whenDefined('iw-archive-selection-basket');
+const basket=document.querySelector('iw-archive-selection-basket');
+basket.records=[
+ {id:'coastal-index',title:'Coastal index',subtitle:'A–17–I / Navigation and folios'},
+ {id:'route-map',title:'Route map',subtitle:'A–17–M / Contour and trailhead lines'},
+ {id:'press-sheet',title:'Press sheet',subtitle:'A–17–P / Print registration checks'},
+ {id:'rights-note',title:'Rights note',subtitle:'A–17–R / Attribution and editorial approval'}
+];
+basket.selectedIds=['coastal-index'];
+basket.addEventListener('archiveselectionhandoff',({detail})=>{
+ document.querySelector('.handoff-note').textContent='This demo received: '+detail.selectedRecords.map(r=>r.title).join(' → ')+'. No file was transferred.';
+});
+</script>
+</html>
