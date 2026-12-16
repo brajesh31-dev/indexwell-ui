@@ -9,6 +9,7 @@ Indexwell should be usable when the folder effect is shortened, when pointer inp
 - [Reduced motion and visual clarity](#reduced-motion-and-visual-clarity)
 - [Review procedure](#review-procedure)
 - [Limits of current evidence](#limits-of-current-evidence)
+- [Route a record without dragging](#route-a-record-without-dragging)
 
 ## Folder Index Rail review
 
@@ -48,3 +49,8 @@ Keep artwork descriptive where it provides information and decorative where the 
 ## Limits of current evidence
 
 This guide is a review plan, not an accessibility certification or a hardware support promise. Automated role, focus, and event checks complement—not replace—manual review with assistive technology. Record which combinations were actually exercised and distinguish emulated touch from device testing. See [Testing](TESTING.md) for evidence requirements.
+
+
+## Route a record without dragging
+
+In Review Triage Tray, every record has a labeled move control in addition to its drag handle. Open that control, choose the destination, and confirm it using the native platform behavior. The same committed state is used for gesture-based and native moves. Undo is a separate button and does not require reconstructing the drag. Keep accessible names unique in real data: two identical titles may need a useful context label, such as a revision or project identifier.
