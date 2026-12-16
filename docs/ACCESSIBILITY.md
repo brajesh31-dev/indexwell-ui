@@ -1,0 +1,50 @@
+# Accessibility
+
+Indexwell should be usable when the folder effect is shortened, when pointer input is unavailable, and when someone needs more time to read the selected content. Treat motion as an explanation of state, not as the only way to find or operate it.
+
+## Contents
+
+- [Folder Index Rail review](#folder-index-rail-review)
+- [Readout and announcements](#readout-and-announcements)
+- [Reduced motion and visual clarity](#reduced-motion-and-visual-clarity)
+- [Review procedure](#review-procedure)
+- [Limits of current evidence](#limits-of-current-evidence)
+
+## Folder Index Rail review
+
+Folder Index Rail uses a native disclosure button, a group of file buttons, and a separate labeled document-detail section. These are the expected paths to verify with the actual component.
+
+| User task | What must be observable |
+| --- | --- |
+| Reach and leave the rail | Focus **Open folder** and press Enter or Space. Opening with the keyboard moves focus to the active file if any are present. The closed group is inert; Tab and Shift+Tab can leave the control. |
+| Identify and explore files | Titles name the native file buttons. Arrow keys move through the group, and Home/End reach its first and last positions. These movements change focus, not the selected file. |
+| Inspect a file or dismiss the tray | Activate a focused file with Enter or Space, or click/tap it. Escape closes the tray and restores focus to the disclosure button. |
+| Move past the rail on a phone | Scroll the page without selecting a file; a longer file set can scroll within the rail. With more than three files, **Jump to file** provides a native select alternative. |
+| Find the selected content | Pressed state and the document-detail heading refer to the same file; the committed change is announced without moving focus to the heading. |
+| Use an alternate presentation | Reduced motion removes the pocket and card transitions; the labels, keyboard controls, focus, and document details remain available. |
+
+Do not add an ARIA tab role simply because the design looks like filing tabs. Navigation to pages and switching local content have different semantics. Use native elements first, and if a composite pattern is chosen, document its exact key and focus behavior. Preserve the ability to follow valid destinations if they are ordinary links.
+
+## Readout and announcements
+
+A visible label should identify the accepted folder, including after a rapid sequence of inputs. A polite status message can be useful when a same-page selection changes content without moving focus. Do not simultaneously move focus and send repetitive announcements for the same routine action. Avoid a live region for temporary pointer emphasis, animation progress, or repeated selection of the same folder.
+
+If revealing content moves focus, place it at a meaningful target and keep reverse navigation predictable. Never remove a focused element from the DOM without an intentional replacement focus target. Keep inactive content from intercepting focus when the implementation makes it unavailable.
+
+## Reduced motion and visual clarity
+
+Honor the system's reduced-motion preference. Check that a shorter transition or immediate state change does not skip a focus update or suppress the result. Make sure focus and selection continue to stand out in forced colors and at increased zoom. Test the actual paper, text, accents, and illustrations; a color name or pale background does not establish contrast.
+
+Keep artwork descriptive where it provides information and decorative where the nearby text is complete. Button names should identify the action and target without requiring the user to interpret the artwork. At narrow widths and enlarged text sizes, keep labels readable and avoid horizontal overflow on the page.
+
+## Review procedure
+
+1. Open the standalone demo. Use only the keyboard to enter, select at least two distinct folders, revisit the first, and leave the control. Confirm that focus, accepted selection, and visible content agree.
+2. On a touch device or a clearly labeled emulation, scroll around the component. Perform the accepted interaction and interrupt another one. Compare the states and resulting signals.
+3. Repeat with reduced motion. Change the preference while the page is open if the control observes it; verify that subsequent actions still work.
+4. Zoom and enlarge text, then inspect contrast and focus indicators over all actual art. In forced colors, check that selected and focused items are distinguishable.
+5. In a named screen reader and browser combination, verify accessible names, reading order, and whether the result is announced once. Record the exact versions and findings.
+
+## Limits of current evidence
+
+This guide is a review plan, not an accessibility certification or a hardware support promise. Automated role, focus, and event checks complement—not replace—manual review with assistive technology. Record which combinations were actually exercised and distinguish emulated touch from device testing. See [Testing](TESTING.md) for evidence requirements.
