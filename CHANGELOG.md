@@ -2,6 +2,10 @@
 
 Component versions are independent of gallery deployments and starter archives. A demo being present does not mean a version has been published to a registry.
 
+## Review Triage Tray 1.0.0
+
+[Verified GitHub Release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/review-triage-tray-v1.0.0) and scoped GitHub Packages artifact. Route review records across three lanes, preview a drag without committing it, and undo a wrong move.
+
 ## Folder Index Rail 1.0.0
 
 [Verified GitHub Release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/folder-index-rail-v1.0.0) and scoped GitHub Packages artifact.
