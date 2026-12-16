@@ -7,6 +7,8 @@ A local demo, a hosted gallery, a downloadable archive, and a registry package a
 - [Identify the candidate](#identify-the-candidate)
 - [Verify the local artifact](#verify-the-local-artifact)
 - [Verify the hosted and package channels](#verify-the-hosted-and-package-channels)
+- [Verify the published archive yourself](#verify-the-published-archive-yourself)
+- [Run a component release](#run-a-component-release)
 - [Handle a failed check](#handle-a-failed-check)
 
 ## Identify the candidate
@@ -37,6 +39,41 @@ For a npm-style package, inspect `npm pack --dry-run --json` from the component 
 5. Add install instructions and version links only for verified targets. A local preview may link to local source; it should not present a placeholder package command as an available release.
 
 Record the results as separate rows: source checks, gallery/demo, archive checksum, and registry install. Mark an unattempted or failed channel plainly rather than calling the entire candidate complete.
+
+## Verify the published archive yourself
+
+Use the tarball and `SHA256SUMS.txt` from the same release. GitHub's automatically generated source zip is not the component tarball. The example uses Reference Ledger 1.0.0; change the release and file name together for another component. The commands assume a terminal with Node, npm, `curl`, `tar`, and GNU `sha256sum`.
+
+```sh
+dir="$(mktemp -d)"
+cd "$dir" || exit
+release=https://github.com/brajesh31-dev/indexwell-ui/releases/download/reference-ledger-v1.0.0
+archive=brajesh31-dev-reference-ledger-1.0.0.tgz
+curl -fL "$release/$archive" -o "$archive" &&
+curl -fL "$release/SHA256SUMS.txt" -o SHA256SUMS.txt &&
+sha256sum -c SHA256SUMS.txt
+```
+
+Stop if a download or checksum fails. After a match, inspect the archive before installing it. Run the install in that temporary directory, not in a product checkout where an existing dependency might hide an error.
+
+```sh
+tar -tzf "$archive"
+npm init -y
+npm install --offline --ignore-scripts --no-audit --no-fund "./$archive"
+node --input-type=module -e "console.log(import.meta.resolve('@brajesh31-dev/reference-ledger'))"
+```
+
+Entry-point resolution verifies the archive layout, not interactive behavior. Import the resolved package in a fresh browser fixture and test the control as described in [the testing guide](TESTING.md). Do not confuse a successful archive install with an unauthenticated GitHub Packages install; GitHub Packages can require registry credentials.
+
+## Run a component release
+
+1. On GitHub, open the Actions workflow named for the component. Confirm that the intended version in its manifest is not already bound to different published bytes.
+2. Check that Quality, CodeQL, Secrets and malware, and Indexwell Pages all succeeded for that exact main commit. Confirm the live [revision marker](https://brajesh31-dev.github.io/indexwell-ui/revision.txt) matches. A successful check on an earlier head does not qualify.
+3. Dispatch on `main` with the full commit SHA in the workflow input. The workflow rechecks main, hosted gates, the public revision, branch count, and open issues and pull requests before publishing.
+4. Read the workflow result, download the release assets, and verify the tarball. The publishing job also compares the GitHub Packages registry integrity value with the freshly verified archive's SHA-512.
+5. After both channels are verified, add the version-pinned install command and release link to the gallery and README, and record the release in the changelog. Those documentation commits do not move the tag.
+
+If an archive release exists but the package publish failed, the workflow only resumes the missing step when the existing tag is identical to or an ancestor of the tested main candidate and a fresh pack is byte-for-byte identical to the released archive. If those checks fail, do not replace the old asset; investigate or select a new version.
 
 ## Handle a failed check
 
