@@ -11,6 +11,7 @@ Use the standalone component demos to verify what a visitor can do. A successful
 - [Label Press scenarios](#label-press-scenarios)
 - [Reference Ledger scenarios](#reference-ledger-scenarios)
 - [Archive Selection Basket scenarios](#archive-selection-basket-scenarios)
+- [Citation Slip scenarios](#citation-slip-scenarios)
 - [Check presentation and assets](#check-presentation-and-assets)
 - [Record a reproducible result](#record-a-reproducible-result)
 
@@ -83,3 +84,10 @@ For accessibility review criteria, use [Accessibility](ACCESSIBILITY.md). For a 
 After staging the site, use `node scripts/archive-selection-basket-browser.mjs`. The desktop run uses Space on native checkboxes, checks the accepted order and capacity explanation, and verifies remove, clear, and undo through named controls. Select at least two records before handing off. A user edit should emit one change; an explicit handoff should produce its own immutable snapshot without changing the basket or navigating.
 
 At 390 CSS pixels, operate a checkbox through a touchscreen event with reduced motion enabled and confirm the accepted selection remains readable. Pass text that looks like markup through the host record API and confirm it is rendered as text. The browser check establishes behavior for the specified runner and viewport, not compatibility with every mobile browser or assistive technology.
+
+
+## Citation Slip scenarios
+
+Stage the gallery and run `node scripts/citation-slip-browser.mjs`. The desktop run changes the format with a keyboard, distinguishes a preview from a clipboard write, and compares what was copied with the visible value. It checks that text resembling markup stays a label, that a non-HTTP(S) URL does not create a citation target, and that programmatic record updates do not emit extra user events.
+
+The 390 CSS px viewport test uses touch, reduced motion, and a deterministic clipboard rejection. The readonly citation remains selectable and no successful-copy event is emitted. This is evidence about the fallback flow, not a statement that all mobile operating systems expose the same copy menu.
