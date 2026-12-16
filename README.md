@@ -6,6 +6,9 @@
 
 <img src="art/indexwell-banner.svg" width="850" alt="Three ruled archive cards and indigo lettering on a chalk-blue desk">
 
+[![Quality](https://github.com/brajesh31-dev/indexwell-ui/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/brajesh31-dev/indexwell-ui/actions/workflows/quality.yml)
+[![Pages](https://github.com/brajesh31-dev/indexwell-ui/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brajesh31-dev/indexwell-ui/actions/workflows/pages.yml)
+
 </div>
 
 Indexwell is a collection of independent Web Components for a working archive. It covers the small decisions that happen between opening and reviewing a file: find the right record, inspect a revision, route a review, label or link a document, collect a shortlist, and format a citation.
@@ -18,6 +21,7 @@ Each control can be used by itself. Examples and illustration files stay with th
 
 - [📂 Explore the controls](#explore-the-controls)
 - [🗂️ Put the controls to work](#put-the-controls-to-work)
+- [🧩 Compose a date filter and shortlist](docs/INTEGRATION.md)
 - [⚡ Run the gallery](#run-the-gallery)
 - [🔌 Use a standalone module](#use-a-standalone-module)
 - [⌨️ Learn the interaction](#learn-the-interaction)
@@ -65,9 +69,11 @@ flowchart LR
 
 Keep stable IDs in your application. Send user-visible titles as metadata and use the accepted action event as the integration point. Do not infer saved state from a paper animation, and do not grant access to a document solely because a component renders its name.
 
+Try [the two-control example](https://brajesh31-dev.github.io/indexwell-ui/examples/compose/) or read the [integration guide](docs/INTEGRATION.md) for a realistic date-to-shortlist workflow. See the [privacy guide](docs/PRIVACY.md) before passing confidential data or listening for clipboard and handoff events.
+
 ## Run the gallery
 
-Use the Node version in [`.node-version`](.node-version). The only development dependency is the browser test runner; the component itself has no runtime dependencies.
+Use the Node version in `.node-version`. The only development dependency is the browser test runner; the component itself has no runtime dependencies.
 
 ```sh
 npm ci --ignore-scripts
@@ -141,9 +147,10 @@ npm install @brajesh31-dev/archive-selection-basket@1.0.0
 npm install @brajesh31-dev/citation-slip@1.0.0
 npm install @brajesh31-dev/shelf-date-span@1.0.0
 npm install @brajesh31-dev/edition-proof@1.0.0
+npm install @brajesh31-dev/finding-aid-search@1.0.0
 ```
 
-A checksum and installable tarball are available for every released component: [Folder Index Rail](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/folder-index-rail-v1.0.0), [Review Triage Tray](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/review-triage-tray-v1.0.0), [Revision Spine](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/revision-spine-v1.0.0), [Label Press](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/label-press-v1.0.0), [Reference Ledger](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/reference-ledger-v1.0.0), [Archive Selection Basket](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/archive-selection-basket-v1.0.0), [Citation Slip](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/citation-slip-v1.0.0), [Shelf Date Span](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/shelf-date-span-v1.0.0), and [Edition Proof](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/edition-proof-v1.0.0).
+A checksum and installable tarball are available for every released component: [Folder Index Rail](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/folder-index-rail-v1.0.0), [Review Triage Tray](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/review-triage-tray-v1.0.0), [Revision Spine](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/revision-spine-v1.0.0), [Label Press](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/label-press-v1.0.0), [Reference Ledger](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/reference-ledger-v1.0.0), [Archive Selection Basket](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/archive-selection-basket-v1.0.0), [Citation Slip](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/citation-slip-v1.0.0), [Shelf Date Span](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/shelf-date-span-v1.0.0), [Edition Proof](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/edition-proof-v1.0.0), and [Finding Aid Search](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/finding-aid-search-v1.0.0).
 
 Public npm is a separate channel and is not published by this project's workflows.
 
