@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reference Ledger · Indexwell UI</title>
+<meta name="description" content="Preview a source-to-reference pairing, commit a replacement, or undo the last ledger edit.">
+<meta name="author" content="Brajesh Kumar (brajesh31 / brajesh31-dev)">
+<link rel="canonical" href="https://brajesh31-dev.github.io/indexwell-ui/components/reference-ledger/demo.html">
+<meta property="og:title" content="Reference Ledger | Indexwell UI">
+<meta property="og:image" content="https://brajesh31-dev.github.io/indexwell-ui/components/reference-ledger/demo-assets/gallery.svg">
+<meta property="og:image:alt" content="A ruled paper ledger joins a source docket to its reference card with a cobalt line and copper anchoring dots.">
+<script type="module" src="./index.js"></script>
+<style>
+:root{font:15px/1.5 system-ui,sans-serif;color-scheme:light;color:#293044;background:#edf1f1}*{box-sizing:border-box}body{margin:0}
+main{width:min(1050px,100% - 42px);margin:auto;padding:19px 0 32px}a{color:#364b72;text-underline-offset:3px}a:focus-visible{outline:2px solid #944837;outline-offset:3px}
+header{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #c8d6dc;padding-bottom:10px;font:700 .68rem/1.4 ui-monospace,monospace;letter-spacing:.10em}
+.lead{display:grid;grid-template-columns:1.7fr 1fr;align-items:end;gap:17px;padding:22px 0}.lead h1{font:italic 400 clamp(37px,5vw,64px)/.95 Georgia,serif;letter-spacing:-.05em;margin:0}.lead p{color:#556272;margin:4px 0 0;max-width:38ch}
+footer{border-top:1px solid #cbd7dd;margin-top:17px;padding-top:10px;color:#556272;font-size:.82rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){main{width:calc(100% - 26px);padding-top:13px}.lead{display:block;padding:17px 0}.lead p{margin-top:11px}}
+</style>
+<main>
+<header><a href="../../">INDEXWELL UI</a><span>ARCHIVE TOOLS / 06</span><a href="./README.md">API guide ↗</a></header>
+<section class="lead"><h1>Link a related record.</h1><p>Choose a destination for the source docket. A dotted rule previews the pairing; only the Link button commits it.</p></section>
+<iw-reference-ledger></iw-reference-ledger>
+<footer><span>Choose · Preview · Link · Undo</span><a href="./index.js" download="reference-ledger.js">Download standalone JS ↓</a></footer>
+</main>
+<script type="module">
+await customElements.whenDefined('iw-reference-ledger');
+const ledger=document.querySelector('iw-reference-ledger');
+ledger.sources=[
+ {id:'field-guide',title:'Coastal field guide',subtitle:'A–17 · Second edition, editorial copy'},
+ {id:'archive-note',title:'Archive note',subtitle:'A–18 · Retention and review notes'}
+];
+ledger.targets=[
+ {id:'route-map',title:'Route map',subtitle:'A–17–M · Contour and trailhead lines'},
+ {id:'photo-credit',title:'Photo credit sheet',subtitle:'A–17–P · Credits and caption ownership'},
+ {id:'binder-label',title:'Binder label',subtitle:'B–04 · Register identification'}
+];
+ledger.links=[{sourceId:'field-guide',targetId:'route-map'}];
+</script>
+</html>
