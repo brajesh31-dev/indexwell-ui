@@ -2,6 +2,10 @@
 
 Component versions are independent of gallery deployments and starter archives. A demo being present does not mean a version has been published to a registry.
 
+## Revision Spine 1.0.0
+
+[Verified GitHub Release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/revision-spine-v1.0.0) and scoped GitHub Packages artifact. Scrub a document’s revision register provisionally and commit a stable selection on release.
+
 ## Review Triage Tray 1.0.0
 
 [Verified GitHub Release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/review-triage-tray-v1.0.0) and scoped GitHub Packages artifact. Route review records across three lanes, preview a drag without committing it, and undo a wrong move.
