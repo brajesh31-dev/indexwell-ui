@@ -12,6 +12,7 @@ Indexwell UI is a light archival interface: controls should reveal filing struct
 - [Review routing uses committed records](#review-routing-uses-committed-records)
 - [Revision history is read-only](#revision-history-is-read-only)
 - [Labels belong to a stable record](#labels-belong-to-a-stable-record)
+- [Reference previews are not saved links](#reference-previews-are-not-saved-links)
 
 ## Repository layers
 
@@ -77,3 +78,8 @@ Revision Spine renders host-supplied revisions in chronological order. The displ
 ## Labels belong to a stable record
 
 Label Press keeps the label vocabulary separate from applied label IDs. A change identifies the current record and the affected label; it does not update another record or call a backend. Switching to a different record clears the old selection and local undo history, so saved labels should be supplied by the host for the newly opened record. Use the stable IDs for storage, not the visible labels.
+
+
+## Reference previews are not saved links
+
+Reference Ledger distinguishes the selected source and target from the committed relation map. Pairing resolves stable IDs against the current reference vocabulary. Explicit Link or Unlink commits to that map. Undo restores the prior relation, not a duplicate record. This UI does not download referenced documents or resolve authorization; the host owns access, persistence, and updates from other reviewers.
