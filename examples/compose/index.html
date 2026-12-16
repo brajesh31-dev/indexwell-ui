@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compose a date filter and shortlist | Indexwell UI</title>
+<meta name="description" content="An Indexwell UI example for filtering archive records and handing off a selected shortlist.">
+<link rel="canonical" href="https://brajesh31-dev.github.io/indexwell-ui/examples/compose/">
+<style>
+:root{color-scheme:light;background:#ecefe8;color:#17283b;font-family:system-ui,sans-serif}
+body{margin:0}main{max-width:1050px;padding:20px 18px 45px;margin:auto}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #acb6c0;padding:5px 0 12px}
+a{color:#173f73}h1{font:600 clamp(2rem,6vw,4.2rem)/1 Georgia,serif;margin:24px 0 8px}
+p{line-height:1.55;max-width:65ch}
+section{margin-top:22px}h2{font:650 1.45rem/1.25 Georgia,serif;margin:0 0 8px}
+.receipt{border:1px solid #aeb8c5;background:#faf5e9;padding:12px;overflow-wrap:anywhere}
+</style>
+<main>
+  <header><a href="../../">Indexwell UI</a><a href="../../docs/INTEGRATION.md">Integration guide</a></header>
+  <h1>From date span to shortlist.</h1>
+  <p>Apply a date filter, pick one or two records, then hand off your shortlist. The receipt below stays on this page; this example never exports or uploads any files.</p>
+  <section aria-labelledby="filter">
+    <h2 id="filter">1. Apply a date window</h2>
+    <iw-shelf-date-span></iw-shelf-date-span>
+  </section>
+  <section aria-labelledby="basket">
+    <h2 id="basket">2. Choose records to review</h2>
+    <iw-archive-selection-basket capacity="2"></iw-archive-selection-basket>
+    <p class="receipt" id="handoff" role="status">No shortlist handed off yet.</p>
+  </section>
+</main>
+<script type="module">
+  import "../../components/shelf-date-span/index.js";
+  import "../../components/archive-selection-basket/index.js";
+
+  const span=document.querySelector("iw-shelf-date-span");
+  const basket=document.querySelector("iw-archive-selection-basket");
+  const receipt=document.querySelector("#handoff");
+  span.records=[
+    {id:"index",title:"Workshop index",date:"2026-03-02"},
+    {id:"proof",title:"Edition proof",date:"2026-03-17"},
+    {id:"route",title:"Reading route",date:"2026-04-06"},
+  ];
+  basket.records=span.value.results;
+  span.addEventListener("shelfdatespanchange",({detail})=>{
+    basket.records=detail.results;
+    receipt.textContent="Date window updated. Choose records for a new shortlist.";
+  });
+  basket.addEventListener("archiveselectionhandoff",({detail})=>{
+    const titles=detail.selectedRecords.map(record=>record.title);
+    receipt.textContent="Ready for a local review: "+titles.join(", ")+".";
+  });
+</script>
+</html>
