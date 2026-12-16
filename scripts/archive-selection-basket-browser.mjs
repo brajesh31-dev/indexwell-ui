@@ -13,6 +13,11 @@ async function open(options){
   const page=await (await browser.newContext(options)).newPage();
   page.on('pageerror',e=>errors.push(e.message));
   assert((await page.goto(base))?.ok());
+  if(options.permissions?.includes('clipboard-read')){
+    await page.getByRole('button',{name:'Copy basket install command',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('#copy-archive-selection-basket-status')?.textContent==='Install command copied.');
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npm install @brajesh31-dev/archive-selection-basket@1.0.0');
+  }
   await page.getByRole('link',{name:/Try the selection basket/}).click();
   await page.evaluate(()=>customElements.whenDefined('iw-archive-selection-basket'));
   const basket=page.locator('iw-archive-selection-basket');
@@ -35,7 +40,7 @@ try{
     await new Promise(r=>setTimeout(r,70));
   }
   browser=await chromium.launch({executablePath:process.env.INDEXWELL_CHROMIUM||undefined,args:['--no-sandbox']});
-  const {page,basket,value,evidence}=await open({viewport:{width:1360,height:1000}});
+  const {page,basket,value,evidence}=await open({viewport:{width:1360,height:1000},permissions:['clipboard-read','clipboard-write']});
   assert.equal((await value()).capacity,3);
   const initial=(await value()).selectedIds;
   assert.deepEqual(initial,['coastal-index']);
