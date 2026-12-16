@@ -13,6 +13,7 @@ Indexwell UI is a light archival interface: controls should reveal filing struct
 - [Revision history is read-only](#revision-history-is-read-only)
 - [Labels belong to a stable record](#labels-belong-to-a-stable-record)
 - [Reference previews are not saved links](#reference-previews-are-not-saved-links)
+- [Shortlist edits are separate from handoff](#shortlist-edits-are-separate-from-handoff)
 
 ## Repository layers
 
@@ -83,3 +84,22 @@ Label Press keeps the label vocabulary separate from applied label IDs. A change
 ## Reference previews are not saved links
 
 Reference Ledger distinguishes the selected source and target from the committed relation map. Pairing resolves stable IDs against the current reference vocabulary. Explicit Link or Unlink commits to that map. Undo restores the prior relation, not a duplicate record. This UI does not download referenced documents or resolve authorization; the host owns access, persistence, and updates from other reviewers.
+
+
+## Shortlist edits are separate from handoff
+
+Archive Selection Basket maintains an insertion-ordered list of stable record IDs. Removing a record frees a slot; undo restores the previous local selection. Capacity constrains the number of records in the basket, not permissions or the size of an eventual export.
+
+```mermaid
+flowchart LR
+  Input["Native checkbox / remove / clear"] --> Limit["Validate current IDs and capacity"]
+  Limit -->|accepted edit| Draft["Local shortlist"]
+  Limit -->|no slot available| Explanation["Visible capacity explanation"]
+  Draft --> Status["Count and current order"]
+  Draft --> Change["archiveselectionchange"]
+  User["Explicit Hand off selection"] --> Snapshot["Snapshot selected IDs in order"]
+  Draft --> Snapshot
+  Snapshot --> Host["archiveselectionhandoff: host decides next step"]
+```
+
+A handoff never uploads, downloads, or authorizes access on its own. A host that exports files should resolve the supplied IDs against its own current permissions and document inventory, and report any records that were removed or became unavailable.
