@@ -89,6 +89,16 @@ The demo art is optional and separate from publishing packages. The public event
 | Install without registry setup | Use the checksummed GitHub Release archive once it is listed; install it with `npm install ./archive.tgz`. |
 | Start a new archive-themed project | Follow the [starter guide](TEMPLATE.md). The private root workspace is never an umbrella package. |
 
+The verified [Folder Index Rail v1.0.0 release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/folder-index-rail-v1.0.0) includes the installable archive and its SHA-256 checksum. For GitHub Packages, configure the scope and authenticate using your own GitHub Packages credentials; do not commit them to the repository.
+
+```ini
+@brajesh31-dev:registry=https://npm.pkg.github.com
+```
+
+```sh
+npm install @brajesh31-dev/folder-index-rail@1.0.0
+```
+
 Public npm is a separate channel and is not published by this project's workflows.
 
 ## Verify a change
