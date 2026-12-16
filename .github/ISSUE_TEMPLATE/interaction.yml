@@ -1,0 +1,24 @@
+name: Interaction or layout bug
+description: Report a reproducible problem in an Indexwell control.
+title: "[Interaction]: "
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component, version, and demo URL
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, viewport, input method, and motion setting
+      placeholder: Chromium desktop, 390 px, touch emulation, reduced motion on
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction, expected behavior, and actual behavior
+      description: Use sample files or fabricated labels, never confidential documents.
+    validations:
+      required: true
