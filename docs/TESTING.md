@@ -10,6 +10,7 @@ Use the standalone component demos to verify what a visitor can do. A successful
 - [Revision Spine scenarios](#revision-spine-scenarios)
 - [Label Press scenarios](#label-press-scenarios)
 - [Reference Ledger scenarios](#reference-ledger-scenarios)
+- [Archive Selection Basket scenarios](#archive-selection-basket-scenarios)
 - [Check presentation and assets](#check-presentation-and-assets)
 - [Record a reproducible result](#record-a-reproducible-result)
 
@@ -75,3 +76,10 @@ Run `node scripts/reference-ledger-browser.mjs`. Choose another target and obser
 Include the source revision or build identifier, route, browser and version, OS or device, viewport, reduced-motion setting, input method, expected behavior, and observed value or failure. Label a local manual run, an automated run, a hosted check, and a registry install separately. When recording touch emulation, state that it was emulated rather than implying device coverage.
 
 For accessibility review criteria, use [Accessibility](ACCESSIBILITY.md). For a new contribution, see [Contributing](../CONTRIBUTING.md).
+
+
+## Archive Selection Basket scenarios
+
+After staging the site, use `node scripts/archive-selection-basket-browser.mjs`. The desktop run uses Space on native checkboxes, checks the accepted order and capacity explanation, and verifies remove, clear, and undo through named controls. Select at least two records before handing off. A user edit should emit one change; an explicit handoff should produce its own immutable snapshot without changing the basket or navigating.
+
+At 390 CSS pixels, operate a checkbox through a touchscreen event with reduced motion enabled and confirm the accepted selection remains readable. Pass text that looks like markup through the host record API and confirm it is rendered as text. The browser check establishes behavior for the specified runner and viewport, not compatibility with every mobile browser or assistive technology.
