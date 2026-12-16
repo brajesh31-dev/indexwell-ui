@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="720" viewBox="0 0 540 720">
+<title>A pale-yellow label sheet with cobalt file stamps and a terracotta numbering press.</title>
+<defs><pattern id="fibers" width="22" height="28" patternUnits="userSpaceOnUse"><path d="M4 17h9M12 5h7m-2 21h5" stroke="#aa9c73" stroke-width=".52" opacity=".25"/></pattern></defs>
+<path d="M0 0h540v720H0z" fill="#eef0e7"/><path d="M25 65h490v591H25z" fill="url(#fibers)" stroke="#c8cdbd"/>
+<path d="M40 114h460m-460 506h460" stroke="#bcc6b9"/>
+<g fill="#405783" font-family="monospace" font-size="12" letter-spacing="1.5"><text x="41" y="99">INDEXWELL / CONTROLLED LABELS</text><text x="41" y="640">LABEL PRESS / EDITORIAL NUMBERING BENCH</text></g>
+<g transform="translate(52 179) rotate(-9 199 179)">
+ <rect x="9" y="13" width="396" height="420" rx="4" fill="#746548" opacity=".18"/>
+ <rect width="396" height="420" rx="4" fill="#f6e3a9" stroke="#b9a66e"/><rect width="396" height="420" rx="4" fill="url(#fibers)"/>
+ <path d="M17 67h361m-361 319h361" stroke="#cbbb86"/>
+ <text x="18" y="27" fill="#536b8e" font-family="monospace" font-size="10" letter-spacing="1">FIELD GUIDE / CONTROLLED LABEL SHEET</text>
+ <text x="18" y="52" fill="#314d78" font-family="Georgia,serif" font-size="25" font-style="italic">Press to apply.</text>
+ <g transform="translate(19 84)">
+  <rect width="168" height="125" fill="#fdf4c9" stroke="#7890ad"/><rect x="12" y="13" width="27" height="27" fill="#3e5f92"/>
+  <text x="20" y="31" fill="#fff8d6" font-family="monospace" font-size="12" font-weight="700">01</text>
+  <text x="12" y="61" fill="#324e7d" font-family="Georgia,serif" font-size="19" font-style="italic">Layout checked</text>
+  <path d="M12 83h132m-132 9h91" stroke="#87a0b8"/>
+  <rect x="91" y="103" width="62" height="13" rx="1" fill="#d7dfdb" stroke="#708eae"/>
+  <text x="101" y="112" fill="#3b5c81" font-family="monospace" font-size="7" letter-spacing="1">APPLIED</text>
+ </g>
+ <g transform="translate(207 84)">
+  <rect width="168" height="125" fill="#fdf5cc" stroke="#b4a477"/><rect x="12" y="13" width="27" height="27" fill="#e1e9e7" stroke="#94a8b5"/>
+  <text x="20" y="31" fill="#3e6088" font-family="monospace" font-size="12" font-weight="700">02</text>
+  <text x="12" y="61" fill="#324e7d" font-family="Georgia,serif" font-size="19" font-style="italic">Source verified</text>
+  <path d="M12 84h132m-132 9h83" stroke="#a3a68c"/>
+ </g>
+ <g transform="translate(19 229)">
+  <rect width="168" height="126" fill="#fdf5cc" stroke="#b4a477"/><rect x="12" y="13" width="27" height="27" fill="#e1e9e7" stroke="#94a8b5"/>
+  <text x="20" y="31" fill="#3e6088" font-family="monospace" font-size="12" font-weight="700">03</text>
+  <text x="12" y="61" fill="#324e7d" font-family="Georgia,serif" font-size="19" font-style="italic">Copy pass</text>
+  <path d="M12 84h132m-132 9h91" stroke="#a3a68c"/>
+ </g>
+ <g transform="translate(207 229)">
+  <rect width="168" height="126" fill="#fdf5cc" stroke="#b4a477"/><rect x="12" y="13" width="27" height="27" fill="#e1e9e7" stroke="#94a8b5"/>
+  <text x="20" y="31" fill="#3e6088" font-family="monospace" font-size="12" font-weight="700">04</text>
+  <text x="12" y="61" fill="#324e7d" font-family="Georgia,serif" font-size="19" font-style="italic">Ready to file</text>
+  <path d="M12 84h132m-132 9h84" stroke="#a3a68c"/>
+ </g>
+</g>
+<g transform="translate(332 422) rotate(11 55 60)">
+ <path d="M4 108h122v38H4z" fill="#746154" opacity=".24" transform="translate(6 13)"/>
+ <path d="M6 103h116v35H6z" fill="#6f4c3e" stroke="#573930"/><path d="M11 108h105v6H11z" fill="#b3715b"/>
+ <path d="M14 100V78l31-18V27C45 15 54 7 65 7s20 8 20 20v33l31 18v22Z" fill="#a45e47" stroke="#874637" stroke-width="2"/>
+ <path d="M52 60V28c0-9 5-15 15-15m-45 77h84" fill="none" stroke="#d89b7c" stroke-width="2"/>
+ <path d="M28 125h75m-74 20h73" stroke="#dd9d7f" stroke-dasharray="4 4"/>
+ <text x="64" y="85" text-anchor="middle" font-family="monospace" font-weight="700" font-size="10" fill="#fff0d2">LABEL 01</text>
+</g>
+</svg>
