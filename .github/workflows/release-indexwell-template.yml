@@ -1,0 +1,67 @@
+name: Release Indexwell starter template
+on:
+  workflow_dispatch:
+    inputs:
+      verified_sha:
+        description: Exact main SHA with passing hosted gates and matching Pages
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: indexwell-template
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.repository == 'brajesh31-dev/indexwell-ui' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+      issues: read
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERIFIED_SHA: ${{ inputs.verified_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with: {node-version-file: .node-version, cache: npm}
+      - name: Verify exact source and public Pages gates
+        run: |
+          [[ "$VERIFIED_SHA" =~ ^[0-9a-f]{40}$ && "$GITHUB_SHA" == "$VERIFIED_SHA" ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" == "$VERIFIED_SHA" ]]
+          for f in quality.yml codeql.yml security.yml pages.yml; do
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$f/runs?head_sha=$VERIFIED_SHA&branch=main&per_page=5" --jq '.workflow_runs[0].conclusion')" == success ]]
+          done
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .is_template)" == true ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/branches?per_page=2" --jq length)" == 1 ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=1" --jq length)" == 0 ]]
+          [[ "$(curl -fsSL "https://brajesh31-dev.github.io/indexwell-ui/revision.txt")" == "$VERIFIED_SHA" ]]
+      - name: Verify a clean copy and publish the immutable template
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="template-v$version"
+          filename="indexwell-ui-template-$version.zip"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "A release is already present for $tag. Do not replace it." >&2
+            exit 1
+          fi
+          mkdir artifacts
+          git archive --format=zip --prefix=indexwell-ui/ -o "artifacts/$filename" "$VERIFIED_SHA"
+          zipinfo -1 "artifacts/$filename" > artifacts/paths.txt
+          node scripts/template-manifest.mjs artifacts/paths.txt
+          unpack="$(mktemp -d)"
+          unzip -q "artifacts/$filename" -d "$unpack"
+          (
+            cd "$unpack/indexwell-ui"
+            npm ci --ignore-scripts
+            npm test
+            node scripts/verify-doc-links.mjs
+            npm run build
+          )
+          (cd artifacts && sha256sum "$filename" > SHA256SUMS.txt)
+          gh release create "$tag" "artifacts/$filename" artifacts/SHA256SUMS.txt --target "$VERIFIED_SHA" --title "Indexwell UI Starter Template v$version" --notes "Checksummed source template for Indexwell UI. This is a starter project, not an umbrella runtime package. It includes ten independent controls, editable demos, tests, documentation, and deployment examples."
