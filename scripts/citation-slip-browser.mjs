@@ -20,6 +20,11 @@ async function open(options,mode){
   });
   page.on('pageerror',e=>errors.push(e.message));
   assert((await page.goto(base))?.ok());
+  if(options.permissions?.includes('clipboard-read')){
+    await page.getByRole('button',{name:'Copy citation install command',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('#copy-citation-slip-status')?.textContent==='Install command copied.');
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npm install @brajesh31-dev/citation-slip@1.0.0');
+  }
   await page.getByRole('link',{name:/Try the citation slip/}).click();
   await page.evaluate(()=>customElements.whenDefined('iw-citation-slip'));
   const slip=page.locator('iw-citation-slip');
