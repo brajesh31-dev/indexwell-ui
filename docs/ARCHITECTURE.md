@@ -17,6 +17,7 @@ Indexwell UI is a light archival interface: controls should reveal filing struct
 - [Citation formatting and copying are separate](#citation-formatting-and-copying-are-separate)
 - [Date previews do not apply filters](#date-previews-do-not-apply-filters)
 - [Edition comparisons leave source records intact](#edition-comparisons-leave-source-records-intact)
+- [Search and opening a result are distinct](#search-and-opening-a-result-are-distinct)
 
 ## Repository layers
 
@@ -161,3 +162,20 @@ flowchart LR
 ```
 
 Filtering constrains the visible rows without rewriting the source arrays, changing field values, or equating absence with blank text. The host decides which editions can be viewed and how to persist any later correction, with its own edit and conflict rules.
+
+
+## Search and opening a result are distinct
+
+Finding Aid Search ranks a small catalog supplied by the host. It normalizes matching text, tries title matches ahead of metadata-only matches, and keeps a stable order for ties. The original labels are retained for display. A native archive-type facet filters the working set before rendering it.
+
+```mermaid
+flowchart LR
+  Query["Native search field"] --> Match["Filter and rank local records"]
+  Facet["Native record-type facet"] --> Match
+  Host["Host-supplied archive metadata"] --> Match
+  Match --> Display["Result list and visible count"]
+  Display -->|Explicit result activation| Choose["findingaidselect with stable record ID"]
+  Choose --> Destination["Host resolves access and where to open"]
+```
+
+Typing and filtering never open a record, navigate the browser, or request a search endpoint. The host can accept the ID and open a route, reveal an inspector, or do nothing. Only supply records the visitor can read. A bounded local search is not a substitute for permissions, a server-side search index, or paging on a large collection.
