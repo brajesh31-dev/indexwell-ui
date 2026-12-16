@@ -2,6 +2,10 @@
 
 Component versions are independent of gallery deployments and starter archives. A demo being present does not mean a version has been published to a registry.
 
+## Citation Slip 1.0.0
+
+[Verified GitHub Release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/citation-slip-v1.0.0) and scoped GitHub Packages artifact. Format a stable archive citation, copy the exact selected text deliberately, or select it manually if clipboard permission is denied.
+
 ## Archive Selection Basket 1.0.0
 
 [Verified GitHub Release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/archive-selection-basket-v1.0.0) and scoped GitHub Packages artifact. Collect an ordered shortlist with a visible capacity, undo edits, and hand off a snapshot without moving any files.
