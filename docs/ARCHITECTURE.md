@@ -10,6 +10,7 @@ Indexwell UI is a light archival interface: controls should reveal filing struct
 - [Design a new interaction](#design-a-new-interaction)
 - [Build and distribution boundary](#build-and-distribution-boundary)
 - [Review routing uses committed records](#review-routing-uses-committed-records)
+- [Revision history is read-only](#revision-history-is-read-only)
 
 ## Repository layers
 
@@ -65,3 +66,8 @@ Test the browser artifact from a local HTTP server before testing the hosted cop
 ## Review routing uses committed records
 
 The tray's lane lists describe one defensive collection of stable record IDs. A paper-drag preview describes the possible destination but does not itself move a record, notify the host, or persist a new value. A valid drop or native move emits one user change with the original and destination lane. An undo restores the previous lane without replacing the record's identity. The host application owns persistence, permission checks, and conflict resolution for multi-user review.
+
+
+## Revision history is read-only
+
+Revision Spine renders host-supplied revisions in chronological order. The displayed preview may follow a pointer before a committed change, but the selected ID in the public snapshot is stable until release. A host can use the change event to load a document or update a URL. The element does not write document contents, restore past versions on a server, or reorder its source data. Supply safe text metadata and apply the host's permissions when loading past revisions.
