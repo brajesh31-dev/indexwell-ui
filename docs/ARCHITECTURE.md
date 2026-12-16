@@ -11,6 +11,7 @@ Indexwell UI is a light archival interface: controls should reveal filing struct
 - [Build and distribution boundary](#build-and-distribution-boundary)
 - [Review routing uses committed records](#review-routing-uses-committed-records)
 - [Revision history is read-only](#revision-history-is-read-only)
+- [Labels belong to a stable record](#labels-belong-to-a-stable-record)
 
 ## Repository layers
 
@@ -71,3 +72,8 @@ The tray's lane lists describe one defensive collection of stable record IDs. A 
 ## Revision history is read-only
 
 Revision Spine renders host-supplied revisions in chronological order. The displayed preview may follow a pointer before a committed change, but the selected ID in the public snapshot is stable until release. A host can use the change event to load a document or update a URL. The element does not write document contents, restore past versions on a server, or reorder its source data. Supply safe text metadata and apply the host's permissions when loading past revisions.
+
+
+## Labels belong to a stable record
+
+Label Press keeps the label vocabulary separate from applied label IDs. A change identifies the current record and the affected label; it does not update another record or call a backend. Switching to a different record clears the old selection and local undo history, so saved labels should be supplied by the host for the newly opened record. Use the stable IDs for storage, not the visible labels.
