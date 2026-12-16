@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Finding Aid Search · Indexwell UI</title><meta name="description" content="Search a small archival finding aid and deliberately select a record.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f0e8;color:#203b3b;font:1rem/1.55 system-ui,sans-serif}main{width:min(68rem,calc(100% - 2rem));margin:2rem auto 3rem}a{color:#235e57}.heading{border-bottom:1px solid #b2beb4;margin-bottom:1.15rem;padding-bottom:.8rem}.kicker{font:700 .75rem system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#66483b}h1{font:500 clamp(2.5rem,8vw,4.8rem)/1 Georgia,serif;margin:.3em 0 .2em;letter-spacing:-.052em}p{max-width:55ch}.desk{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(13rem,1fr);gap:1rem;align-items:start}aside{min-width:0}figure{margin:0;background:#e7e9df;border:1px solid #aebbb2}img{display:block;width:100%;height:auto}figcaption,.selection{padding:.6rem .8rem;font-size:.9rem}.selection{margin:0 0 .8rem;background:#faf5e8;border-inline-start:3px solid #487a71;overflow-wrap:anywhere}footer{margin-top:1.25rem;border-top:1px solid #b2beb4;padding-top:.75rem;overflow-wrap:anywhere}@media(max-width:700px){main{margin-top:1rem}.desk{grid-template-columns:1fr}figure{max-width:22rem}}
+</style></head><body><main>
+<header class="heading"><a href="../../index.html">Indexwell gallery</a><p class="kicker">Archive tools / 10 · Local index</p><h1>Finding Aid Search</h1><p>Look up a harbour survey by its title or accession reference. Narrow the index by archive type, then select an entry to pass it to the reading desk without leaving this page.</p></header>
+<div class="desk"><iw-finding-aid-search></iw-finding-aid-search><aside><p class="selection" role="status" aria-label="Reading desk selection">Reading desk: no record selected.</p><figure><img src="./demo-assets/gallery.svg" width="540" height="720" alt="Staggered stone-grey catalogue cards with teal index rules and soft apricot archive-type tabs."><figcaption>Harbour archive / reading-room index</figcaption></figure></aside></div>
+<footer><a href="https://github.com/brajesh31-dev/indexwell-ui/tree/main/components/finding-aid-search">Component source and install documentation</a> · <a href="./index.js" download>Download standalone browser module</a></footer>
+</main><script type="module">
+import './index.js';
+const index=document.querySelector('iw-finding-aid-search');
+index.records=[
+ {id:'harbor-charts',title:'Harbor Charts',type:'chart',reference:'CH-014',summary:'Two annotated charts of the east quay and approach channel.'},
+ {id:'tide-tables',title:'Tide tables',type:'register',reference:'RG-022',summary:'Monthly readings and corrections kept for harbor survey work.'},
+ {id:'field-notes',title:'Field notes',type:'manuscript',reference:'MS-061',summary:'Notebook of tide-gauge readings and sketches from the inner quay.'},
+ {id:'cafe-ledger',title:'Café Ledger',type:'register',reference:'RG-038',summary:'Accounts from the quay-side café during the beacon retrofit.'},
+ {id:'harbor-light-surveys',title:'Harbor Light Surveys',type:'manuscript',reference:'MS-104',summary:'Inspection notes for the main navigation light.'}
+];
+index.addEventListener('findingaidselect',({detail})=>{document.querySelector('.selection').textContent='Reading desk: '+detail.record.title+' ('+detail.id+').';});
+</script></body></html>
