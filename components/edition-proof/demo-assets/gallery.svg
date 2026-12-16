@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 720" role="img" aria-labelledby="title">
+<title id="title">Two offset ivory edition proofs with indigo rules and an ink-red difference tab beside changed archive fields</title>
+<defs>
+ <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M1 2h1m7 7h1" stroke="#7b684a" opacity=".15"/></pattern>
+ <pattern id="rules" width="10" height="44" patternUnits="userSpaceOnUse"><path d="M0 43.5h10" stroke="#d7c8b0"/></pattern>
+</defs>
+<path fill="#ecdfca" d="M0 0h540v720H0z"/><path fill="url(#dots)" d="M0 0h540v720H0z"/>
+<path d="M33 35h474v648H33z" fill="none" stroke="#bdb095"/>
+<g fill="#353d67" font-family="Georgia,serif"><text x="51" y="74" font-size="19" letter-spacing="4">INDEXWELL</text><text x="51" y="117" font-size="35">Edition Proof</text></g>
+<path d="M50 137h440M50 625h440" stroke="#8f826b"/>
+<g transform="translate(96 170) rotate(-8 155 202)">
+ <rect x="7" y="8" width="294" height="403" rx="2" fill="#694e42" opacity=".16"/>
+ <rect width="294" height="403" rx="2" fill="#fbf3e3" stroke="#aa9b7f"/>
+ <text x="19" y="32" fill="#454c78" font-family="monospace" font-size="14" letter-spacing="2">EARLIER EDITION</text>
+ <path d="M18 47h255M18 66h255" stroke="#545e8c"/>
+ <path d="M19 76h254v247H19z" fill="url(#rules)"/>
+ <path d="M19 114h97m-97 44h105m-105 44h94m-94 44h82m-82 44h80" stroke="#8e89a0" stroke-width="4"/>
+</g>
+<g transform="translate(180 212) rotate(6 145 192)">
+ <rect x="7" y="9" width="269" height="387" rx="2" fill="#694e42" opacity=".22"/>
+ <rect width="269" height="387" rx="2" fill="#fff9e9" stroke="#ab9b7e"/>
+ <text x="17" y="35" fill="#444b78" font-family="monospace" font-size="14" letter-spacing="2">LATER EDITION</text>
+ <path d="M17 50h234m-234 22h234" stroke="#545e8c"/>
+ <path d="M17 75h233v244H17z" fill="url(#rules)"/>
+ <path d="M101 72v245" stroke="#d7c8b0"/>
+ <path d="M17 163h233v43H17z" fill="#f1dfd3"/>
+ <path d="M17 163h3v43h-3zM249 163h39v43h-39z" fill="#8e3e36"/>
+ <path d="M261 184h13m-6.5-6.5v13" stroke="#fff5e4" stroke-width="2"/>
+ <g fill="#383950" font-family="Georgia,serif" font-size="14">
+  <text x="26" y="103">Title</text><text x="111" y="103">Harbour soundings</text>
+  <text x="26" y="148">Former shelf</text><text x="111" y="148">Not present</text>
+  <text x="26" y="190">Call no.</text><text x="111" y="190">MAP / 0041-A</text>
+  <text x="26" y="236">Abstract</text><text x="111" y="236">Tide sheets</text>
+  <text x="26" y="279">Rights</text><text x="111" y="279">Reference copy</text>
+ </g>
+ <circle cx="230" cy="343" r="17" fill="none" stroke="#8e3e36"/><path d="M221 343l6 6 13-14" fill="none" stroke="#8e3e36" stroke-width="2"/>
+</g>
+<text x="51" y="653" fill="#53465c" font-family="monospace" font-size="14" letter-spacing="2">EARLIER / LATER · COMPARISON</text>
+</svg>
