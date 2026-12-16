@@ -31,6 +31,7 @@ jobs:
       - run: node scripts/shelf-date-span-browser.mjs
       - run: node scripts/edition-proof-browser.mjs
       - run: node scripts/finding-aid-search-browser.mjs
+      - run: node scripts/composition-browser.mjs
       - run: npm pack --dry-run ./components/folder-index-rail
       - run: npm pack --dry-run ./components/review-triage-tray
       - run: npm pack --dry-run ./components/revision-spine
