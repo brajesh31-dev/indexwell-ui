@@ -17,6 +17,7 @@ Indexwell should be usable when the folder effect is shortened, when pointer inp
 - [Copy a citation without a clipboard permission](#copy-a-citation-without-a-clipboard-permission)
 - [Change a date window without brushing](#change-a-date-window-without-brushing)
 - [Review edition differences by keyboard](#review-edition-differences-by-keyboard)
+- [Search without unexpectedly opening a result](#search-without-unexpectedly-opening-a-result)
 
 ## Folder Index Rail review
 
@@ -108,3 +109,10 @@ Show the draft and applied window distinctly. A preview count should not appear 
 Edition Proof keeps the field name associated with both comparison columns. “Before” and “After” must remain understandable at narrow widths. Meaningful labels such as “Not present” and “Empty value” should accompany the visual states; red or pale ink alone cannot communicate whether a field was removed or was deliberately left blank.
 
 The native **Show changes only** checkbox hides unchanged entries while leaving the editions untouched. **Next difference** moves focus to a meaningful field label, announces where it went, and works without a pointer. A filtered or empty comparison still needs a clear status and a path back to the unfiltered view.
+
+
+## Search without unexpectedly opening a result
+
+Finding Aid Search uses a native search field, an archive-type selector, a named results region, and individual result buttons. Typing, submitting a query, or changing type must not open a document. Tab to a named result and activate it with the keyboard, or tap it directly. Do not rely on a hover animation to make the current action discoverable.
+
+Keep a readable count and a recovery message for zero results. Resetting or widening the query should not require a pointer. Avoid moving focus away from the search field during result updates. When verifying assistive-technology behavior, listen for count updates and check that selecting a result does not produce a duplicate host announcement for the same action.
