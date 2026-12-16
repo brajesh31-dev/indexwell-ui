@@ -30,6 +30,7 @@ jobs:
       - run: node scripts/citation-slip-browser.mjs
       - run: node scripts/shelf-date-span-browser.mjs
       - run: node scripts/edition-proof-browser.mjs
+      - run: node scripts/finding-aid-search-browser.mjs
       - run: npm pack --dry-run ./components/folder-index-rail
       - run: npm pack --dry-run ./components/review-triage-tray
       - run: npm pack --dry-run ./components/revision-spine
@@ -39,3 +40,4 @@ jobs:
       - run: npm pack --dry-run ./components/citation-slip
       - run: npm pack --dry-run ./components/shelf-date-span
       - run: npm pack --dry-run ./components/edition-proof
+      - run: npm pack --dry-run ./components/finding-aid-search
