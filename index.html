@@ -117,14 +117,21 @@
    <figure><img src="./components/shelf-date-span/demo-assets/gallery.svg" width="540" height="720" loading="lazy" alt="A ruled paper calendar with a cobalt date window over three months of archive slips"></figure>
    <div class="words"><span class="eyebrow">08 / DATE WINDOW</span><h2>Shelf Date Span</h2>
    <p>Narrow an archive to an inclusive date window. Brush the calendar or enter dates directly, preview the matching records, and apply only when the span is right.</p>
-   <nav class="actions" aria-label="Use Shelf Date Span"><a class="primary" href="./components/shelf-date-span/demo.html">Try filtering dates ↗</a><a href="./components/shelf-date-span/README.md">API guide</a><a href="./components/shelf-date-span/index.js" download="shelf-date-span.js">Download JS</a></nav></div>
+   <nav class="actions" aria-label="Use Shelf Date Span"><a class="primary" href="./components/shelf-date-span/demo.html">Try filtering dates ↗</a><a href="./components/shelf-date-span/README.md">API guide</a><a href="./components/shelf-date-span/index.js" download="shelf-date-span.js">Download JS</a></nav>
+   <div class="install" aria-label="Shelf Date Span GitHub Packages install command">
+    <p class="eyebrow">GITHUB PACKAGES</p>
+    <code id="shelf-date-span-install" tabindex="0">npm install @brajesh31-dev/shelf-date-span@1.0.0</code>
+    <button type="button" id="copy-shelf-date-span" hidden>Copy date span install command</button>
+    <p role="status" id="copy-shelf-date-span-status"></p>
+    <a href="https://github.com/brajesh31-dev/indexwell-ui/releases/tag/shelf-date-span-v1.0.0">Date span release and checksum ↗</a>
+   </div></div>
   </article>
  </section>
  <nav class="info" aria-label="Project documentation"><a href="./README.md">Quick start</a><a href="./docs/ARCHITECTURE.md">Architecture</a><a href="./docs/ACCESSIBILITY.md">Accessibility</a><a href="./SUPPORT.md">Support</a></nav>
  <footer class="foot"><span>Original code by <a href="https://github.com/brajesh31-dev">Brajesh Kumar</a> · <a href="./LICENSE">MIT</a></span><span>Indexwell UI / brajesh31</span></footer>
 </main>
 <script type="module">
-for(const name of ['folder-index','review-triage','revision-spine','label-press','reference-ledger','archive-selection-basket','citation-slip']){
+for(const name of ['folder-index','review-triage','revision-spine','label-press','reference-ledger','archive-selection-basket','citation-slip','shelf-date-span']){
  const button=document.getElementById('copy-'+name), command=document.getElementById(name+'-install');
  const status=document.getElementById('copy-'+name+'-status');
 button.hidden=false;
