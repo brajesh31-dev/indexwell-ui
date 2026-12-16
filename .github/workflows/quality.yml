@@ -22,5 +22,7 @@ jobs:
       - run: npm run build
       - run: npm run test:browser
       - run: node scripts/triage-browser.mjs
+      - run: node scripts/revision-browser.mjs
       - run: npm pack --dry-run ./components/folder-index-rail
       - run: npm pack --dry-run ./components/review-triage-tray
+      - run: npm pack --dry-run ./components/revision-spine
