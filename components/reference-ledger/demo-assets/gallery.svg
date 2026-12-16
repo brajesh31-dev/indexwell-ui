@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="720" viewBox="0 0 540 720">
+<title>A ruled paper ledger joins a source docket to its reference card with a cobalt line and copper anchoring dots.</title>
+<defs><pattern id="fibers" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M3 16h9m6-9h4m-14 9v6" stroke="#90a5a0" stroke-width=".5" opacity=".22"/></pattern></defs>
+<path d="M0 0h540v720H0z" fill="#e8ece2"/><path d="M26 63h488v594H26z" fill="url(#fibers)" stroke="#b8c6be"/>
+<path d="M42 111h456m-456 510h456" stroke="#bac7be"/>
+<g fill="#3e5d7b" font-family="monospace" font-size="12" letter-spacing="1.5"><text x="40" y="98">INDEXWELL / CROSS-REFERENCE LEDGER</text><text x="40" y="642">SOURCE DOCKET / RELATED RECORD</text></g>
+<g transform="translate(58 167) rotate(-7 211 195)">
+ <rect x="9" y="13" width="423" height="371" rx="4" fill="#6d8179" opacity=".18"/>
+ <rect width="423" height="371" rx="4" fill="#faf1da" stroke="#adaf98"/><rect width="423" height="371" rx="4" fill="url(#fibers)"/>
+ <path d="M16 69h390m-390 29h390m-390 28h390m-390 28h390m-390 28h390m-390 28h390m-390 28h390m-390 28h390m-390 28h390m-390 28h390" stroke="#cfceba" stroke-width=".85"/>
+ <path d="M202 47v289m7-289v289" stroke="#c4c6ae"/>
+ <text x="16" y="25" fill="#496585" font-size="10" font-family="monospace" letter-spacing="1">REGISTER / FIELD GUIDE REFERENCES</text>
+ <g transform="translate(21 94) rotate(4 80 97)">
+  <rect x="6" y="7" width="151" height="201" rx="2" fill="#a7a48b" opacity=".25"/>
+  <path d="M0 0h128l20 20v179H0Z" fill="#fff5d8" stroke="#a0b0b1"/>
+  <path d="M128 0v20h20" fill="#e3e2c0" stroke="#a0b0b1"/>
+  <text x="10" y="28" fill="#4f6786" font-family="monospace" font-size="10" letter-spacing=".7">01 / SOURCE</text>
+  <text x="11" y="58" fill="#34425d" font-family="Georgia,serif" font-size="20" font-style="italic">Field guide</text>
+  <text x="11" y="81" fill="#5c6c6e" font-family="sans-serif" font-size="10">A–17 / Second edition</text>
+  <path d="M11 113h116m-116 13h98m-98 13h109m-109 13h93" stroke="#bfc4ad"/>
+  <path d="M11 177h117" stroke="#b1b9a8"/>
+ </g>
+ <g transform="translate(253 92) rotate(-4 72 102)">
+  <rect x="7" y="8" width="146" height="203" rx="2" fill="#909b8f" opacity=".23"/>
+  <rect width="147" height="199" rx="2" fill="#edf2eb" stroke="#a1b6bb"/>
+  <text x="11" y="26" fill="#425f83" font-family="monospace" font-size="10" letter-spacing=".75">02 / REFERENCE</text>
+  <text x="11" y="58" fill="#36465f" font-family="Georgia,serif" font-size="20" font-style="italic">Route map</text>
+  <path d="M11 74h119v83H11z" fill="#d4e3e5" stroke="#9db5bc"/>
+  <path d="M15 142c26-7 39-24 56-35 16-10 44-19 57-21m-112 62c24-5 42-20 57-30 17-11 39-17 55-20" fill="none" stroke="#7d9ead"/>
+  <path d="M24 138l26-21 24 2 32-26" fill="none" stroke="#44638b" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <circle cx="24" cy="138" r="3" fill="#a45b48"/><circle cx="106" cy="93" r="3" fill="#a45b48"/>
+  <text x="11" y="179" fill="#546989" font-family="monospace" font-size="9">MAP / A–17–M</text>
+ </g>
+ <path d="M166 199c32 0 36-17 59-17h27" fill="none" stroke="#3d6486" stroke-width="2.6"/>
+ <g fill="#ac6651" stroke="#874f42" stroke-width="1.1"><circle cx="166" cy="199" r="6"/><circle cx="252" cy="182" r="6"/></g>
+ <rect x="145" y="315" width="133" height="26" rx="2" fill="#e6ebe3" stroke="#afbebc"/>
+ <text x="213" y="331" text-anchor="middle" fill="#405d7a" font-size="10" font-family="monospace" letter-spacing="1">LINK / CONFIRMED</text>
+</g>
+<path d="M409 474l12 7-70 108-21 13 7-23z" fill="#61778b" stroke="#405a71"/><path d="m330 602 7-23 14 10z" fill="#d8bc93"/><path d="m330 602 3-9 6 4z" fill="#55453a"/>
+</svg>
