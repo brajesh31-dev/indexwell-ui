@@ -16,6 +16,14 @@ async function open(options){
   page.on('pageerror',err=>errors.push(err.message));
   const response=await page.goto(base);
   assert(response?.ok(),'Gallery serves');
+  const copy=page.getByRole('button',{name:'Copy install command',exact:true});
+  if(options.permissions?.includes('clipboard-read')){
+    await copy.click();
+    await page.waitForFunction(()=>document.querySelector('#copy-folder-index-status')?.textContent==='Install command copied.');
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npm install @brajesh31-dev/folder-index-rail@1.0.0');
+    const release=page.getByRole('link',{name:'Release and checksum ↗'});
+    assert.match(await release.getAttribute('href'),/releases\/tag\/folder-index-rail-v1\.0\.0$/);
+  }
   await page.getByRole('link',{name:'Open the live demo ↗'}).click();
   await page.evaluate(()=>customElements.whenDefined('iw-folder-index-rail'));
   const widget=page.locator('iw-folder-index-rail');
@@ -33,7 +41,7 @@ try {
     await new Promise(done=>setTimeout(done,70));
   }
   browser=await chromium.launch({executablePath:process.env.INDEXWELL_CHROMIUM || undefined,args:['--no-sandbox']});
-  const desktop=await open({viewport:{width:1370,height:1000}});
+  const desktop=await open({viewport:{width:1370,height:1000},permissions:['clipboard-read','clipboard-write']});
   const {page,widget,value,events}=desktop;
   const openButton=widget.getByRole('button',{name:'Open folder',exact:true});
   assert.equal((await value()).open,false);
