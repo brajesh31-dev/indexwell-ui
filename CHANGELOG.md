@@ -2,6 +2,10 @@
 
 Component versions are independent of gallery deployments and starter archives. A demo being present does not mean a version has been published to a registry.
 
+## Finding Aid Search 1.0.0
+
+[Verified GitHub Release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/finding-aid-search-v1.0.0) and scoped GitHub Packages artifact. Search and narrow a local archive catalog by type, then hand off the selected record only when asked.
+
 ## Edition Proof 1.0.0
 
 [Verified GitHub Release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/edition-proof-v1.0.0) and scoped GitHub Packages artifact. Compare two editions by field ID, distinguish blanks from missing values, and find the next change without editing either source.
