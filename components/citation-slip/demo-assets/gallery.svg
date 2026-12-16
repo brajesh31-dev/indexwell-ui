@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="720" viewBox="0 0 540 720">
+<title>A pale violet citation slip with indigo bibliographic rules and a blue copy lever.</title>
+<defs><pattern id="linen" width="23" height="26" patternUnits="userSpaceOnUse"><path d="M3 7h9m5 13h5m-12 0v5" stroke="#aca0b3" stroke-width=".5" opacity=".25"/></pattern></defs>
+<path d="M0 0h540v720H0z" fill="#eeecec"/><path d="M24 64h492v596H24z" fill="url(#linen)" stroke="#d1c4cf"/>
+<path d="M42 111h456m-456 509h456" stroke="#c8bfca"/>
+<g fill="#475a83" font-family="monospace" font-size="12" letter-spacing="1.5"><text x="42" y="97">INDEXWELL / BIBLIOGRAPHIC DESK</text><text x="42" y="640">CITATION SLIP / RESEARCH NOTE</text></g>
+<g transform="translate(69 169) rotate(-6 205 202)">
+ <rect x="7" y="12" width="412" height="398" rx="6" fill="#756986" opacity=".18"/>
+ <rect width="412" height="398" rx="6" fill="#dfd8ec" stroke="#a99bb8"/>
+ <rect x="11" y="11" width="390" height="376" rx="3" fill="url(#linen)" stroke="#ad9dbb" stroke-dasharray="3 5"/>
+ <path d="M24 65h365" stroke="#a59ab1"/>
+ <text x="24" y="32" fill="#536086" font-family="monospace" font-size="11" letter-spacing="1">A–17 / BIBLIOGRAPHIC STATION</text>
+ <text x="24" y="56" fill="#394362" font-family="Georgia,serif" font-size="23" font-style="italic">Prepare a citation.</text>
+ <g transform="translate(28 97) rotate(3 178 118)">
+  <rect x="4" y="8" width="356" height="219" rx="4" fill="#7d768c" opacity=".21"/>
+  <rect width="356" height="219" rx="4" fill="#fff6e0" stroke="#b3a4b0"/>
+  <path d="M14 12v194m9-160h310m-310 138h310" stroke="#b8acc0"/>
+  <text x="22" y="32" fill="#596587" font-size="11" letter-spacing="1.1" font-family="monospace">RESEARCH NOTE / CITATION TEXT</text>
+  <text x="25" y="79" fill="#3b4969" font-size="24" font-family="Georgia,serif" font-style="italic">Coastal field guide.</text>
+  <text x="25" y="113" fill="#576583" font-size="13" font-family="Georgia,serif">Mira Shah (2024).</text>
+  <text x="25" y="137" fill="#576583" font-size="13" font-family="Georgia,serif">North Ridge Archive, A–17.</text>
+  <path d="M25 160h230" stroke="#b8b0bf"/>
+  <g transform="translate(258 161) rotate(-6)">
+    <rect width="62" height="32" rx="2" fill="#e4e6ea" stroke="#7c91a9"/>
+    <text x="31" y="20" text-anchor="middle" fill="#4a6484" font-size="9" letter-spacing=".35" font-family="monospace">A–17</text>
+  </g>
+ </g>
+ <path d="M260 343h120v34H260z" fill="#455f8b" stroke="#374d77"/>
+ <path d="M262 345h116v27H262z" fill="#4e699a" stroke="#5c76a4"/>
+ <text x="275" y="363" fill="#fff8e8" font-family="sans-serif" font-size="12" font-weight="700">Copy citation</text>
+ <path d="M361 355v8m-4-8h4v4" stroke="#f6ebdc" fill="none"/>
+</g>
+<g transform="translate(100 529) rotate(9 83 31)">
+ <path d="M4 7h167v61H4z" fill="#867b82" opacity=".18"/>
+ <rect width="167" height="61" fill="#f6efdc" stroke="#b6a6ab"/>
+ <path d="M11 14h145m-145 35h145" stroke="#c6b7bf"/>
+ <text x="12" y="34" fill="#57698b" font-size="11" letter-spacing=".55" font-family="monospace">RESEARCH / LABEL / LINK</text>
+</g>
+</svg>
