@@ -21,7 +21,7 @@ async function open(options){
     await copy.click();
     await page.waitForFunction(()=>document.querySelector('#copy-folder-index-status')?.textContent==='Install command copied.');
     assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npm install @brajesh31-dev/folder-index-rail@1.0.0');
-    const release=page.getByRole('link',{name:'Release and checksum ↗'});
+    const release=page.getByRole('link',{name:'Release and checksum ↗',exact:true});
     assert.match(await release.getAttribute('href'),/releases\/tag\/folder-index-rail-v1\.0\.0$/);
   }
   await page.getByRole('link',{name:'Open the live demo ↗'}).click();
