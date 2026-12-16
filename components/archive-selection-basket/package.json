@@ -1,0 +1,17 @@
+{
+  "name": "@brajesh31-dev/archive-selection-basket",
+  "version": "1.0.0",
+  "description": "Build an ordered archival document shortlist with a visible capacity, local undo, and explicit handoff.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "sideEffects": ["./index.js"],
+  "exports": {".": {"types": "./index.d.ts", "import": "./index.js", "default": "./index.js"}},
+  "files": ["index.js", "index.d.ts", "README.md", "LICENSE"],
+  "publishConfig": {"registry": "https://npm.pkg.github.com"},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/indexwell-ui.git",
+    "directory": "components/archive-selection-basket"
+  }
+}
