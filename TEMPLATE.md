@@ -1,24 +1,48 @@
 # Use Indexwell as a starter
 
-This checkout is a private workspace that groups independent components. Its root package is not a library to install. Use a verified repository template if enabled, or download a tagged starter archive when published. No package credentials are required for a local build.
+Start from the [Indexwell UI repository](https://github.com/brajesh31-dev/indexwell-ui) and choose **Use this template**, or use the checksummed starter ZIP when published. This is the source of the gallery, tests, examples and deployment configuration. It is not an installable umbrella runtime package. To embed a single control in an existing product, use its standalone module or scoped GitHub package instead.
 
-## Start locally
+## Contents
+
+- [Run an unchanged copy first](#run-an-unchanged-copy-first)
+- [Make the copy yours](#make-the-copy-yours)
+- [Configure your own deployment](#configure-your-own-deployment)
+- [Separate starter and runtime distributions](#separate-starter-and-runtime-distributions)
+
+## Run an unchanged copy first
+
+GitHub's template option makes a new repository with the starter files. It is different from forking the original history. See [GitHub's template guide](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) if you need to choose an owner or visibility.
+
+From the root of a checkout or extracted ZIP, use the Node version in `.node-version`:
 
 ```sh
 npm ci --ignore-scripts
 npm test
-npm run serve
+node scripts/verify-doc-links.mjs
+npm run build
+npm run serve -- dist
 ```
 
-Use `npm run build` for the static `dist/` directory. Replace the example records with fabricated or authorized content, and decide explicitly whether your host app fetches document details after selection.
+No publishing credentials are needed to build or preview the project. Open the loopback URL in your terminal and try both the gallery and the [composed example](examples/compose/index.html). Verify a real action before replacing the fixture data.
 
 ## Make the copy yours
 
-1. Keep copyright and mandatory notices. Change the copy's project metadata, canonical pages and sitemap origins.
-2. If you publish a component, configure your own repository, package scope, and registry credentials. Never publish into the upstream scope from a copy.
-3. Configure Pages in the new repository and update workflow guards for your own repository. Verify the demo from the deployed revision instead of assuming the local build matches.
-4. Use the [architecture](docs/ARCHITECTURE.md), [test matrix](docs/TESTING.md) and [release guide](docs/RELEASE.md). A demonstration or draft archive should never be advertised as an actual versioned package.
+| Change | Where to start |
+| --- | --- |
+| Gallery name, title, summary, and preview art | `index.html`, `art/`, and `README.md` |
+| Canonical URLs, crawl links, and the maintainer identity | `index.html`, `sitemap.xml`, `robots.txt`, `MAINTAINERS.md` |
+| Component example data | Each `components/<name>/demo.html`; use fictional or authorized records |
+| Contact and contribution paths | `SUPPORT.md`, `SECURITY.md`, and the issue forms under `.github/` |
+| Package or deployment identity | Your own package manifests and workflow settings, not the upstream namespace |
+
+Keep the copyright and mandatory notices when copying the source. Do not substitute in real document IDs, credentials or private sample archives merely to make a demo realistic. Read [Privacy and data handling](docs/PRIVACY.md) before connecting actual records. Build the new copy and run link verification after changing the name or origins.
+
+## Configure your own deployment
+
+The workflow files are written for Indexwell. Review repository guards, Pages configuration, release notes, package names and credential settings before deploying a copy. Replace repository and scope values deliberately. Keep branch, issue and security gates appropriate to your own release. Never try to publish into the upstream namespace from the copy.
+
+After deploying, compare the generated `revision.txt` with your intended source before treating a public link as verified. Open a real demo on the deployed page and test one keyboard path as well as a narrow layout. See [Architecture](docs/ARCHITECTURE.md), [Testing](docs/TESTING.md), and [Release verification](docs/RELEASE.md) for the repository's test boundaries.
 
 ## Separate starter and runtime distributions
 
-A starter includes source and examples so you can redesign the gallery. A component package includes its runtime and integration docs. Download the smallest artifact that fits the job, and verify the checksum for a release archive when one is provided.
+The starter includes source and examples so you can redesign the gallery. A component package includes its runtime, TypeScript declarations, usage and license. Download the smallest artifact that fits the job; verify the SHA-256 checksum of a release archive before installing it.
