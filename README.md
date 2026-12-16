@@ -100,9 +100,10 @@ The verified [Folder Index Rail v1.0.0 release](https://github.com/brajesh31-dev
 ```sh
 npm install @brajesh31-dev/folder-index-rail@1.0.0
 npm install @brajesh31-dev/review-triage-tray@1.0.0
+npm install @brajesh31-dev/revision-spine@1.0.0
 ```
 
-The [Review Triage Tray v1.0.0 release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/review-triage-tray-v1.0.0) provides its independent archive and checksum.
+The [Review Triage Tray v1.0.0 release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/review-triage-tray-v1.0.0) provides its independent archive and checksum. So does the [Revision Spine v1.0.0 release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/revision-spine-v1.0.0).
 
 Public npm is a separate channel and is not published by this project's workflows.
 
