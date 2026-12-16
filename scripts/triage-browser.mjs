@@ -18,6 +18,11 @@ async function open(options){
   page.on('pageerror',e=>errors.push(e.message));
   const response=await page.goto(base);
   assert(response?.ok());
+  if(options.permissions?.includes('clipboard-read')){
+    await page.getByRole('button',{name:'Copy triage install command',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('#copy-review-triage-status')?.textContent==='Install command copied.');
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npm install @brajesh31-dev/review-triage-tray@1.0.0');
+  }
   await page.getByRole('link',{name:/Try document triage/}).click();
   await page.evaluate(()=>customElements.whenDefined('iw-review-triage-tray'));
   const tray=page.locator('iw-review-triage-tray');
@@ -32,7 +37,7 @@ async function open(options){
 try{
   for(let i=0;;i++){try{if((await fetch(base)).ok)break;}catch(e){if(i===49)throw e;}if(i===49)throw Error('No preview server');await new Promise(r=>setTimeout(r,70));}
   browser=await chromium.launch({executablePath:process.env.INDEXWELL_CHROMIUM||undefined,args:['--no-sandbox']});
-  const {page,tray,value,events}=await open({viewport:{width:1360,height:1000}});
+  const {page,tray,value,events}=await open({viewport:{width:1360,height:1000},permissions:['clipboard-read','clipboard-write']});
   const inbox=tray.getByRole('region',{name:'Inbox',exact:true});
   const cleared=tray.getByRole('region',{name:'Cleared',exact:true});
   const option=tray.getByRole('combobox',{name:'Move Opening docket',exact:true});
