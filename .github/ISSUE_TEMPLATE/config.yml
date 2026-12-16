@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: General support and examples
+    url: https://github.com/brajesh31-dev/indexwell-ui/discussions
+    about: Ask about integration or show how you used a control.
+  - name: Private security report
+    url: https://github.com/brajesh31-dev/indexwell-ui/security/advisories/new
+    about: Do not post possible vulnerabilities or sensitive records in a public issue.
