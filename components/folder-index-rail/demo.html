@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folder Index Rail · Indexwell UI</title>
+<meta name="description" content="Open a working folder, choose a document card, and inspect metadata in the responsive Indexwell Folder Index Rail.">
+<meta name="author" content="Brajesh Kumar (brajesh31 / brajesh31-dev)">
+<link rel="canonical" href="https://brajesh31-dev.github.io/indexwell-ui/components/folder-index-rail/demo.html">
+<meta property="og:title" content="Folder Index Rail | Indexwell UI">
+<meta property="og:image" content="https://brajesh31-dev.github.io/indexwell-ui/components/folder-index-rail/demo-assets/gallery.svg">
+<meta property="og:image:alt" content="An indigo archive pocket holds three labeled, partially lifted field files">
+<script type="module" src="./index.js"></script>
+<style>
+:root{font:15px/1.5 system-ui,sans-serif;color-scheme:light;color:#293044;background:#edf1f1}*{box-sizing:border-box}body{margin:0}
+main{width:min(1070px,100% - 42px);margin:auto;padding:19px 0 32px}a{color:#364b72;text-underline-offset:3px}a:focus-visible{outline:2px solid #944837;outline-offset:3px}
+header{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #c8d6dc;padding-bottom:10px;font:700 .68rem/1.4 ui-monospace,monospace;letter-spacing:.10em}
+.lead{display:grid;grid-template-columns:1.7fr 1fr;align-items:end;gap:17px;padding:22px 0}.lead h1{font:italic 400 clamp(37px,5vw,64px)/.95 Georgia,serif;letter-spacing:-.05em;margin:0}.lead p{color:#556272;margin:4px 0 0;max-width:38ch}
+footer{border-top:1px solid #cbd7dd;margin-top:17px;padding-top:10px;color:#556272;font-size:.82rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){main{width:calc(100% - 26px);padding-top:13px}.lead{display:block;padding:17px 0}.lead p{margin-top:11px}}
+</style>
+<main>
+<header><a href="../../">INDEXWELL UI</a><span>ARCHIVE TOOLS / 02</span><a href="./README.md">API guide ↗</a></header>
+<section class="lead"><h1>Open the working folder.</h1><p>A small index for the documents in active review. Open the archive pocket and choose a card.</p></section>
+<iw-folder-index-rail label="Field guides"></iw-folder-index-rail>
+<footer><span>Open folder · Select a file · Escape closes</span><a href="./index.js" download="folder-index-rail.js">Download standalone JS ↓</a></footer>
+</main>
+<script type="module">
+await customElements.whenDefined('iw-folder-index-rail');
+document.querySelector('iw-folder-index-rail').files=[
+ {id:'project-brief',title:'Project brief',subtitle:'Scope & handoff',format:'Brief · 2 pages',revision:'A17–01',description:'Scope and delivery notes for the second-edition field guide.',checks:['Route map included','Copy brief approved'],kind:'brief'},
+ {id:'press-proof',title:'Press proof',subtitle:'Second edition',format:'PDF · 3 pages',revision:'A17–02 / Revision 02',description:'Second-edition color separation.',checks:['Registration checked','Editor sign-off pending'],kind:'proof'},
+ {id:'review-notes',title:'Review notes',subtitle:'Editor comments',format:'Notes · 1 page',revision:'A17–03',description:'Editorial comments collected before the next proof.',checks:['Margin marks reconciled','Final caption still open'],kind:'notes'}
+];
+</script>
+</html>
