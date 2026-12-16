@@ -13,6 +13,7 @@ Use the standalone component demos to verify what a visitor can do. A successful
 - [Archive Selection Basket scenarios](#archive-selection-basket-scenarios)
 - [Citation Slip scenarios](#citation-slip-scenarios)
 - [Shelf Date Span scenarios](#shelf-date-span-scenarios)
+- [Edition Proof scenarios](#edition-proof-scenarios)
 - [Check presentation and assets](#check-presentation-and-assets)
 - [Record a reproducible result](#record-a-reproducible-result)
 
@@ -99,3 +100,10 @@ The 390 CSS px viewport test uses touch, reduced motion, and a deterministic cli
 Run `node scripts/shelf-date-span-browser.mjs` against a staged build. Start with the default archive window. Set the end equal to the start and confirm records on that boundary remain in the result. An input edit changes the draft and count, but does not emit an applied change. Try an inverted range and verify that it cannot overwrite the last valid result.
 
 Brush across a different span and press Escape before releasing; the old draft must return. Brush again, release, and confirm nothing is applied until **Apply date span** is activated. Repeat the one-day case with touch at 390 CSS pixels and reduced motion. Unit tests should address leap days, invalid dates, time-zone-independent civil day conversion, duplicates in host records, and inclusive comparisons.
+
+
+## Edition Proof scenarios
+
+After building the staged gallery, use `node scripts/edition-proof-browser.mjs`. Compare a fixture with one unchanged field, one removed field, one addition, and fields that changed from or to empty text. The source arrays and compared rows must remain the same when filtering to changes. Assert that Before and After are column headers, and activate Next difference with the keyboard to verify focus reaches a changed field.
+
+At 390 CSS px, use touch to toggle changes-only and verify the accepted state under reduced motion. A host-provided field containing angle brackets should remain literal text. The test covers field-level behavior, not document parsing or diffs inside paragraphs.
