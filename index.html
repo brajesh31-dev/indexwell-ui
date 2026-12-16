@@ -15,6 +15,7 @@
 <meta property="og:image:alt" content="Indigo catalog lettering and three archive cards on a pale desk">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="./study.css">
+<style>.install{padding-top:12px;border-top:1px solid var(--line);display:grid;gap:7px}.install code{font-size:.85rem;overflow-wrap:anywhere;color:var(--navy)}.install button{width:fit-content;min-height:44px;background:var(--sheet);color:var(--navy);border:1px solid var(--line);border-radius:4px;padding:7px 11px}.install p[role=status]:empty{display:none}</style>
 </head>
 <body>
 <main class="frame">
@@ -25,11 +26,27 @@
    <figure><img src="./components/folder-index-rail/demo-assets/gallery.svg" width="540" height="720" alt="An indigo archive pocket holds three labeled, partially lifted field files"></figure>
    <div class="words"><span class="eyebrow">01 / DOCUMENT NAVIGATION</span><h2>Folder Index Rail</h2>
    <p>Open a working folder to reveal its document index. Select a file and inspect its details while the rest of the folder stays in view.</p>
-   <nav class="actions" aria-label="Use Folder Index Rail"><a class="primary" href="./components/folder-index-rail/demo.html">Open the live demo ↗</a><a href="./components/folder-index-rail/README.md">API guide</a><a href="./components/folder-index-rail/index.js" download="folder-index-rail.js">Download JS</a></nav></div>
+   <nav class="actions" aria-label="Use Folder Index Rail"><a class="primary" href="./components/folder-index-rail/demo.html">Open the live demo ↗</a><a href="./components/folder-index-rail/README.md">API guide</a><a href="./components/folder-index-rail/index.js" download="folder-index-rail.js">Download JS</a></nav>
+   <div class="install" aria-label="GitHub Packages install command">
+    <p class="eyebrow">GITHUB PACKAGES</p>
+    <code id="folder-index-install" tabindex="0">npm install @brajesh31-dev/folder-index-rail@1.0.0</code>
+    <button type="button" id="copy-folder-index" hidden>Copy install command</button>
+    <p role="status" id="copy-folder-index-status"></p>
+    <a href="https://github.com/brajesh31-dev/indexwell-ui/releases/tag/folder-index-rail-v1.0.0">Release and checksum ↗</a>
+   </div></div>
   </article>
  </section>
  <nav class="info" aria-label="Project documentation"><a href="./README.md">Quick start</a><a href="./docs/ARCHITECTURE.md">Architecture</a><a href="./docs/ACCESSIBILITY.md">Accessibility</a><a href="./SUPPORT.md">Support</a></nav>
  <footer class="foot"><span>Original code by <a href="https://github.com/brajesh31-dev">Brajesh Kumar</a> · <a href="./LICENSE">MIT</a></span><span>Indexwell UI / brajesh31</span></footer>
 </main>
+<script type="module">
+const button=document.getElementById('copy-folder-index'), command=document.getElementById('folder-index-install');
+const status=document.getElementById('copy-folder-index-status');
+button.hidden=false;
+button.addEventListener('click',async()=>{
+  try {await navigator.clipboard.writeText(command.textContent); status.textContent='Install command copied.';}
+  catch {const range=document.createRange();range.selectNodeContents(command);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent='Install command selected. Use your device’s Copy command.';}
+});
+</script>
 </body>
 </html>
