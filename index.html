@@ -130,14 +130,21 @@
    <figure><img src="./components/edition-proof/demo-assets/gallery.svg" width="540" height="720" loading="lazy" alt="Two offset ivory edition proofs with indigo rules and an ink-red difference tab beside changed archive fields"></figure>
    <div class="words"><span class="eyebrow">09 / EDITION COMPARISON</span><h2>Edition Proof</h2>
    <p>Compare what changed between two editions without altering either. Read added, removed, and edited fields side by side, or jump straight to the next difference.</p>
-   <nav class="actions" aria-label="Use Edition Proof"><a class="primary" href="./components/edition-proof/demo.html">Try comparing editions ↗</a><a href="./components/edition-proof/README.md">API guide</a><a href="./components/edition-proof/index.js" download="edition-proof.js">Download JS</a></nav></div>
+   <nav class="actions" aria-label="Use Edition Proof"><a class="primary" href="./components/edition-proof/demo.html">Try comparing editions ↗</a><a href="./components/edition-proof/README.md">API guide</a><a href="./components/edition-proof/index.js" download="edition-proof.js">Download JS</a></nav>
+   <div class="install" aria-label="Edition Proof GitHub Packages install command">
+    <p class="eyebrow">GITHUB PACKAGES</p>
+    <code id="edition-proof-install" tabindex="0">npm install @brajesh31-dev/edition-proof@1.0.0</code>
+    <button type="button" id="copy-edition-proof" hidden>Copy edition install command</button>
+    <p role="status" id="copy-edition-proof-status"></p>
+    <a href="https://github.com/brajesh31-dev/indexwell-ui/releases/tag/edition-proof-v1.0.0">Edition release and checksum ↗</a>
+   </div></div>
   </article>
  </section>
  <nav class="info" aria-label="Project documentation"><a href="./README.md">Quick start</a><a href="./docs/ARCHITECTURE.md">Architecture</a><a href="./docs/ACCESSIBILITY.md">Accessibility</a><a href="./SUPPORT.md">Support</a></nav>
  <footer class="foot"><span>Original code by <a href="https://github.com/brajesh31-dev">Brajesh Kumar</a> · <a href="./LICENSE">MIT</a></span><span>Indexwell UI / brajesh31</span></footer>
 </main>
 <script type="module">
-for(const name of ['folder-index','review-triage','revision-spine','label-press','reference-ledger','archive-selection-basket','citation-slip','shelf-date-span']){
+for(const name of ['folder-index','review-triage','revision-spine','label-press','reference-ledger','archive-selection-basket','citation-slip','shelf-date-span','edition-proof']){
  const button=document.getElementById('copy-'+name), command=document.getElementById(name+'-install');
  const status=document.getElementById('copy-'+name+'-status');
 button.hidden=false;
