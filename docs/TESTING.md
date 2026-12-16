@@ -9,6 +9,7 @@ Use the standalone component demos to verify what a visitor can do. A successful
 - [Review Triage Tray scenarios](#review-triage-tray-scenarios)
 - [Revision Spine scenarios](#revision-spine-scenarios)
 - [Label Press scenarios](#label-press-scenarios)
+- [Reference Ledger scenarios](#reference-ledger-scenarios)
 - [Check presentation and assets](#check-presentation-and-assets)
 - [Record a reproducible result](#record-a-reproducible-result)
 
@@ -56,6 +57,10 @@ Run `node scripts/revision-browser.mjs` with a staged gallery. Test the unchange
 ## Label Press scenarios
 
 Run `node scripts/label-press-browser.mjs`. Use keyboard and touch to apply and remove a label, check its toggle and current-label list, then undo. Switch the record through the public property and confirm that the previous record’s labels and undo state cannot leak across. Reduced motion may shorten the stamp effect but should not change the resulting IDs, announcement, or focus.
+
+## Reference Ledger scenarios
+
+Run `node scripts/reference-ledger-browser.mjs`. Choose another target and observe a preview without a change event or a changed saved link. Link, unlink, and undo using native controls, testing stable IDs and the announced state. In a narrow reduced-motion context, check that connecting records does not require horizontal page scrolling or following the decorative drawn line.
 
 ## Check presentation and assets
 
