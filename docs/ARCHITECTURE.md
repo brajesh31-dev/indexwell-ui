@@ -1,0 +1,61 @@
+# Indexwell architecture
+
+Indexwell UI is a light archival interface: controls should reveal filing structure and help users keep their place, not add motion for its own sake. The first control, Folder Index Rail, is the reference for how the repository separates interaction, demo content, and distribution.
+
+## Contents
+
+- [Repository layers](#repository-layers)
+- [Interaction state and readout](#interaction-state-and-readout)
+- [Boundaries between host and component](#boundaries-between-host-and-component)
+- [Design a new interaction](#design-a-new-interaction)
+- [Build and distribution boundary](#build-and-distribution-boundary)
+
+## Repository layers
+
+| Layer | Source boundary | Responsibility |
+| --- | --- | --- |
+| Component | `components/folder-index-rail/` | Custom element behavior, semantics, styles, and independently usable entry point |
+| Demo | Component-local example and assets | Folder names, illustrations, and a useful example of how a host reacts to selection |
+| Gallery | Repository entry page | Discover the control, read its purpose, and open its standalone example |
+| Tools and documentation | Repository root and `docs/` | Verify the source, explain the integration, and prepare reproducible distribution |
+
+The gallery is a consumer, not a runtime dependency. A component should not import gallery styles, another demo, or images reserved for presentation. Keep an illustration that only explains the gallery out of the runtime package. Use a distinct example for each control so their interactions can be evaluated independently.
+
+## Interaction state and readout
+
+The first module registers `<iw-folder-index-rail>`. It uses an open Shadow DOM with native controls. No font, artwork request, or external runtime is required by the element itself: the small document-type motifs are inline SVG renditions, and the host passes document metadata as values.
+
+```mermaid
+flowchart LR
+  H["Host: files / open / selectedId"] --> V["Committed value"]
+  I["User activation"] --> V
+  K["Arrow / Home / End"] --> F["Move roving focus only"]
+  V --> A["Open state, pressed state, detail"]
+  I -->|"Real open / close / select"| C["folderindexchange"]
+  C --> D["Optional host readout"]
+  V --> P["Paper reveal in CSS"]
+  P -. "Not the commit boundary" .-> D
+```
+
+`files` takes an array and discards entries without a usable unique ID and title. It limits the active set to 24 entries, normalizes the `brief`, `proof`, and `notes` diagrams, and copies the records and check lists exposed back to a host. `open` controls visibility, `selectedId` points to a valid record or is `null`, and `value` returns a fresh snapshot. Closing hides detail without changing the stored selection; replacing records invalidates a selection whose ID disappeared.
+
+Focus and the accepted selection are separate. Arrows and Home/End move roving focus; activate a focused card to inspect it. The user-driven `folderindexchange` signal carries `action` (open, close, or select), `source`, and the committed snapshot. Updating properties from code is not itself a user event. A repeated selection of the same ID does not emit a fresh change.
+
+Use an optional host readout to expose the committed action, not the position of a transitioning card. Render user-provided labels and metadata as text. The host should neither duplicate the built-in announcement nor inspect private DOM or animation properties to infer a selection.
+
+## Boundaries between host and component
+
+- **The host supplies meaning.** Use concise folder labels, meaningful destinations, and a stable initial selection where supported. The surrounding page decides what a selection opens.
+- **The component supplies an interaction contract.** Document accepted values, how invalid input is handled, and whether programmatic updates are distinct from user-committed updates. Avoid firing another public change in response to a host echo.
+- **The demo supplies evidence.** Use the actual module and normal browser input. Show the accepted result without requiring a user to read developer tools.
+- **The integration supplies persistence.** Do not assume an interaction stores user data, changes URLs, or submits content unless the implementation explicitly provides that behavior.
+
+## Design a new interaction
+
+Begin with an existing navigation or inspection task and write its normal, keyboard-only, and canceled paths before tuning motion. Choose an independent light palette with however many accents the work requires; each color should have a meaningful role. Keep labels, outlines, grouping, and state readable without relying on hue. Use reduced-motion presentation that preserves results and visible focus.
+
+A new control needs its own example, documented public surface, and an automated or reproducible behavioral check. Reuse system conventions such as focus visibility and status language; do not recycle the same demo art or interaction under a different name. See [Accessibility](ACCESSIBILITY.md) for testable expectations.
+
+## Build and distribution boundary
+
+Test the browser artifact from a local HTTP server before testing the hosted copy. If an installer or registry package is introduced, verify its independently imported runtime, declarations if supplied, usage instructions, and license from the actual archive. Do not infer that a gallery deployment publishes a registry package. The [release guide](RELEASE.md) describes the separate evidence required for each channel.
