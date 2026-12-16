@@ -10,6 +10,11 @@ async function open(options){
   const page=await (await browser.newContext(options)).newPage();
   page.on('pageerror',e=>errors.push(e.message));
   assert((await page.goto(base))?.ok());
+  if(options.permissions?.includes('clipboard-read')){
+    await page.getByRole('button',{name:'Copy reference install command',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('#copy-reference-ledger-status')?.textContent==='Install command copied.');
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npm install @brajesh31-dev/reference-ledger@1.0.0');
+  }
   await page.getByRole('link',{name:/Try linking records/}).click();
   await page.evaluate(()=>customElements.whenDefined('iw-reference-ledger'));
   const ledger=page.locator('iw-reference-ledger');
@@ -19,7 +24,7 @@ async function open(options){
 try{
   for(let i=0;;i++){try{if((await fetch(base)).ok)break;}catch(e){if(i===49)throw e;}if(i===49)throw Error('No preview server');await new Promise(r=>setTimeout(r,70));}
   browser=await chromium.launch({executablePath:process.env.INDEXWELL_CHROMIUM||undefined,args:['--no-sandbox']});
-  const {ledger,value,events}=await open({viewport:{width:1360,height:1000}});
+  const {ledger,value,events}=await open({viewport:{width:1360,height:1000},permissions:['clipboard-read','clipboard-write']});
   const target=ledger.getByRole('combobox',{name:'Reference target',exact:true});
   const source=ledger.getByRole('combobox',{name:'Source record',exact:true});
   const link=ledger.getByRole('button',{name:'Link selected reference',exact:true});
