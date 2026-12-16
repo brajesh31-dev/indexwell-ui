@@ -7,6 +7,7 @@ Use the standalone component demos to verify what a visitor can do. A successful
 - [Preview from a local checkout](#preview-from-a-local-checkout)
 - [Test the interaction contract](#test-the-interaction-contract)
 - [Review Triage Tray scenarios](#review-triage-tray-scenarios)
+- [Revision Spine scenarios](#revision-spine-scenarios)
 - [Check presentation and assets](#check-presentation-and-assets)
 - [Record a reproducible result](#record-a-reproducible-result)
 
@@ -46,6 +47,10 @@ Run `node scripts/triage-browser.mjs` after building the staged site. The browse
 | Direct drag | The preview may move, but the record is still in its original lane until a valid release. An invalid drop or Escape leaves it there. |
 | Undo | Undo restores the previous lane and announces the committed result. A single move must not create several undo steps. |
 | Layout and input | At 390 px, the lanes stack without horizontal page overflow; a touch visitor can use the move control without dragging. |
+
+## Revision Spine scenarios
+
+Run `node scripts/revision-browser.mjs` with a staged gallery. Test the unchanged committed ID during a scrub, one event at release, Escape without an event, and Home/End keyboard bounds. Use the native slider in a narrow reduced-motion context and verify that the detail shows the committed entry. Set the source records in a separate test to confirm short labels and unusual punctuation are rendered as text.
 
 ## Check presentation and assets
 
