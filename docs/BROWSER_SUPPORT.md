@@ -4,15 +4,15 @@ Indexwell uses native HTML controls and independent custom elements. This guide 
 
 ## Contents
 
-- [Evidence at the four-control checkpoint](#evidence-at-the-four-control-checkpoint)
+- [Evidence for the ten-control gallery](#evidence-for-the-ten-control-gallery)
 - [Preview and reproduce locally](#preview-and-reproduce-locally)
 - [Embedding and input constraints](#embedding-and-input-constraints)
 - [Reduced motion preserves the result](#reduced-motion-preserves-the-result)
 - [Review another environment](#review-another-environment)
 
-## Evidence at the four-control checkpoint
+## Evidence for the ten-control gallery
 
-The checked routes are the gallery and isolated component demos from local static build `1df1a34a367caac85a6edc50923fd1fdc9126b02`. Playwright ran against headless Chromium 159.0.8154.59. The scripts do not establish version floors or mark Firefox, WebKit, retail Chromium variants, iOS, Android hardware, stylus input, or screen readers as verified.
+The checked routes are the gallery and isolated component demos from local static build `de2a5a6285312a62281011aa4dd80cf1da4b025d`. Playwright ran against headless Chromium 159.0.8154.59. The scripts do not establish version floors or mark Firefox, WebKit, retail Chromium variants, iOS, Android hardware, stylus input, or screen readers as verified.
 
 | Control | Desktop Chromium path | Narrow Chromium path |
 | --- | --- | --- |
@@ -20,6 +20,13 @@ The checked routes are the gallery and isolated component demos from local stati
 | Review Triage Tray | Change a lane with the native Move control; confirm real drag, cancellation, and undo. | 390 × 844, emulated touch and reduced motion; use the Move control without needing a touchscreen drag. |
 | Revision Spine | Use keyboard bounds, scrub provisionally with the pointer, cancel with Escape, and commit one accepted revision. | 390 × 844, emulated touch and reduced motion; choose a revision via the native slider. |
 | Label Press | Apply and remove labels with the keyboard, undo, switch records, and check state isolation and safe text. | 390 × 844, emulated touch and reduced motion; apply and undo without requiring the decorative stamp effect. |
+| Reference Ledger | Choose endpoints without mutating committed links; link, unlink, and undo. | Tap to link with reduced motion; confirm one accepted relation. |
+| Archive Selection Basket | Add in order, reject over-capacity, remove, clear, undo, and hand off once. | Tap a native checkbox in a 390 × 844 emulated touch viewport. |
+| Citation Slip | Change formats separately from copying, then compare real clipboard bytes and pending record snapshots. | Deny clipboard access deterministically; complete the native manual selection fallback. |
+| Shelf Date Span | Enter dates, reject inverted boundaries, apply inclusively, and cancel a provisional brush with Escape. | Apply a one-day span by touch at 390 × 844 with reduced motion. |
+| Edition Proof | Compare blanks with missing fields, filter, move keyboard focus among changes, and preserve source state. | Toggle changes-only with touch; no horizontal overflow. |
+| Finding Aid Search | Rank titles and metadata, search without navigation, apply a type facet, and explicitly open a result with one event. | Tap a local result at 390 × 844 with reduced motion. |
+| Composed example | Filter first, then choose and hand off a local record. The preview leaves the basket unchanged until Apply. | Run the same scenario at 390 CSS pixels with reduced motion. |
 
 Touch emulation exercises named touch paths and narrow layout, but does not describe gesture latency, native scrolling on mobile hardware, or accessibility-service behavior. A pass on localhost also does not prove that a public revision is deployed.
 
@@ -35,6 +42,13 @@ npm run test:browser
 node scripts/triage-browser.mjs
 node scripts/revision-browser.mjs
 node scripts/label-press-browser.mjs
+node scripts/reference-ledger-browser.mjs
+node scripts/archive-selection-basket-browser.mjs
+node scripts/citation-slip-browser.mjs
+node scripts/shelf-date-span-browser.mjs
+node scripts/edition-proof-browser.mjs
+node scripts/finding-aid-search-browser.mjs
+node scripts/composition-browser.mjs
 ```
 
 Each browser script can use a separately started local server if `INDEXWELL_URL` points to it (with a trailing slash). The normal built-preview command is `npm run serve -- dist`; open the printed loopback address. Use the standalone demo to reproduce issues, without assuming the gallery is part of the runtime. See [Testing](TESTING.md) for manual checks and candidate evidence details.
