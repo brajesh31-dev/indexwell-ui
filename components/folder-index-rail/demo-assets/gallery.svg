@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="720" viewBox="0 0 540 720">
+<title>Indexwell file rail, with three paper documents lifting from an indigo archive pocket</title>
+<defs><pattern id="bench" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".65" fill="#9eafba" opacity=".65"/></pattern></defs>
+<path fill="#e8eeee" d="M0 0h540v720H0z"/><path fill="url(#bench)" d="M24 65h492v598H24z"/>
+<path d="M24 65h492v598H24z" fill="none" stroke="#c8d4db"/>
+<path d="M44 110h451m-451 503h451" stroke="#bbc9d1"/>
+<g fill="#415579" font-family="monospace" font-size="12" letter-spacing="2"><text x="45" y="99">INDEXWELL / ARCHIVE TRAY</text><text x="44" y="636">WORKING FOLDER / 03 DOCUMENTS</text></g>
+<path d="M58 403l14-33h137l24 24h235l17 22v151H58z" fill="#667da0" stroke="#3c5274"/>
+<path d="M65 411l12-28h128l19 21h238l15 18v141H65z" fill="#acbdcf"/>
+<g transform="translate(57 242) rotate(-10 79 122)">
+ <rect x="7" y="11" width="157" height="226" rx="4" fill="#334b6d" opacity=".14"/>
+ <path d="M1 1v-20h86v28Z" fill="#dce4ed" stroke="#a8b7c6"/>
+ <rect width="157" height="226" rx="4" fill="#fbfbf4" stroke="#a8b7c6"/>
+ <g fill="#40587b" font-size="10" font-family="monospace"><text x="8" y="-5">BRIEF</text><text x="12" y="25">01 / FIELD FILE</text></g>
+ <text x="12" y="58" font-family="Georgia,serif" font-style="italic" font-size="23" fill="#2a3043">Project brief</text>
+ <rect x="12" y="75" width="132" height="73" fill="#e5e9ed" stroke="#c7d2da"/>
+ <path d="M44 91l67-3 2 43-66-4zm0 1 69 39m-66-4 64-39" stroke="#536a89" fill="none"/>
+ <path d="M12 174h131m-131 14h109m-109 14h117" stroke="#bbcad4"/>
+</g>
+<g transform="translate(193 190)">
+ <rect x="6" y="10" width="157" height="226" rx="4" fill="#483744" opacity=".16"/>
+ <path d="M1 1v-20h85v28Z" fill="#e5e6ed" stroke="#a8b7c6"/>
+ <rect width="157" height="226" rx="4" fill="#fbfbf4" stroke="#a15c49"/>
+ <circle cx="139" cy="26" r="8" fill="#a3513d"/><path d="m135 26 3 3 5-6" stroke="#fff5e3" fill="none"/>
+ <g fill="#8e4637" font-size="10" font-family="monospace"><text x="8" y="-5">PROOFS</text><text x="12" y="25">02 / FIELD FILE</text></g>
+ <text x="12" y="58" font-family="Georgia,serif" font-style="italic" font-size="27" fill="#2a3043">Press proof</text>
+ <rect x="12" y="75" width="132" height="79" fill="#ece9df"/>
+ <g fill="none" stroke="#586791"><ellipse cx="66" cy="114" rx="36" ry="18" transform="rotate(-12 66 114)"/><ellipse cx="66" cy="114" rx="29" ry="14" transform="rotate(-12 66 114)"/><ellipse cx="66" cy="114" rx="22" ry="10" transform="rotate(-12 66 114)"/><ellipse cx="66" cy="114" rx="13" ry="6" transform="rotate(-12 66 114)"/></g>
+ <path d="M21 113h114m-27-31v63" stroke="#b4776b" stroke-dasharray="2 4"/><circle cx="108" cy="113" r="3" fill="#a3513d"/>
+ <g fill="#566575" font-size="10" font-family="sans-serif"><text x="12" y="175">Second edition</text><text x="12" y="205">A17–02 / PDF</text></g>
+ <path d="M12 185h131" stroke="#bfccd5"/>
+</g>
+<g transform="translate(334 242) rotate(10 78 120)">
+ <rect x="6" y="10" width="154" height="224" rx="4" fill="#493744" opacity=".12"/>
+ <path d="M1 1v-20h82v28Z" fill="#eaddd0" stroke="#bcaa9d"/>
+ <rect width="154" height="224" rx="4" fill="#fbfbf4" stroke="#a8b7c6"/>
+ <g fill="#8f4b3e" font-size="10" font-family="monospace"><text x="8" y="-5">NOTES</text><text x="12" y="25">03 / FIELD FILE</text></g>
+ <text x="12" y="58" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#2a3043">Review notes</text>
+ <rect x="12" y="75" width="130" height="73" fill="#efe6d9"/>
+ <path d="M29 92h91m-91 14h77m-77 14h87m-87 14h61" stroke="#9e8e86"/><path d="m52 113 15-13 6 5" fill="none" stroke="#a55448"/>
+ <path d="M12 174h129m-129 14h114m-114 14h117" stroke="#b9c7cf"/>
+</g>
+<path d="M47 471l13-10h420l13 10-12 102-15 12H73l-14-12z" fill="#8098b7" stroke="#7187a1"/>
+<path d="M51 473l11-9h416l11 9-12 98-13 9H74l-12-10z" fill="#c6d4df" stroke="#9eafbf"/>
+<path d="M62 477h416m-401 95h386" stroke="#e6eced"/>
+<rect x="93" y="496" width="211" height="61" rx="3" fill="#f0efe1" stroke="#9ca9b4"/>
+<text x="104" y="513" fill="#435779" font-family="monospace" font-size="10" letter-spacing="1">WORKING FOLDER / A–17</text>
+<text x="103" y="542" fill="#30354a" font-family="Georgia,serif" font-style="italic" font-size="29">Field guides</text>
+<rect x="340" y="511" width="112" height="31" rx="4" fill="#384c73"/><text x="351" y="530" fill="#fffbef" font-family="sans-serif" font-size="11" font-weight="700">Close folder</text><path d="M434 526h9" stroke="#fffbef"/>
+</svg>
