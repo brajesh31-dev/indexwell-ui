@@ -29,6 +29,7 @@ Indexwell is a small collection of independent Web Components for navigation aro
 | Review Triage Tray | Move a document across review stages and undo a mistaken move without losing its identity. | [Triage demo](components/review-triage-tray/demo.html) · [Component API](components/review-triage-tray/README.md) |
 | Revision Spine | Preview chronological revisions, then commit one stable selection and read what changed. | [Revision demo](components/revision-spine/demo.html) · [Component API](components/revision-spine/README.md) |
 | Label Press | Apply and remove controlled vocabulary labels on one record, with a readable current-label list and undo. | [Label demo](components/label-press/demo.html) · [Component API](components/label-press/README.md) |
+| Reference Ledger | Preview a relationship between two records, link them intentionally, and undo or unlink. | [Reference demo](components/reference-ledger/demo.html) · [Component API](components/reference-ledger/README.md) |
 
 Use this control when the collection is compact enough to scan. Use a plain list or searchable table for hundreds of records. The module presents document metadata; it does not access a user's filesystem, manage records on a server, or upload anything.
 
