@@ -17,6 +17,7 @@ jobs:
         with: {node-version-file: .node-version, cache: npm}
       - run: npm ci --ignore-scripts
       - run: npm test
+      - run: node scripts/verify-doc-links.mjs
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm audit --audit-level=high
       - run: npm run build
@@ -27,6 +28,7 @@ jobs:
       - run: node scripts/reference-ledger-browser.mjs
       - run: node scripts/archive-selection-basket-browser.mjs
       - run: node scripts/citation-slip-browser.mjs
+      - run: node scripts/shelf-date-span-browser.mjs
       - run: npm pack --dry-run ./components/folder-index-rail
       - run: npm pack --dry-run ./components/review-triage-tray
       - run: npm pack --dry-run ./components/revision-spine
@@ -34,3 +36,4 @@ jobs:
       - run: npm pack --dry-run ./components/reference-ledger
       - run: npm pack --dry-run ./components/archive-selection-basket
       - run: npm pack --dry-run ./components/citation-slip
+      - run: npm pack --dry-run ./components/shelf-date-span
