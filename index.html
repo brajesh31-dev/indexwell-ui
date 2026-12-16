@@ -52,14 +52,21 @@
    <figure><img src="./components/revision-spine/demo-assets/gallery.svg" width="540" height="720" loading="lazy" alt="An open pale-blue revision register with a copper spine marker and three dated index tabs"></figure>
    <div class="words"><span class="eyebrow">03 / DOCUMENT HISTORY</span><h2>Revision Spine</h2>
    <p>Read how a document changed across its revisions. Scrub the register to preview earlier entries, or step through them with the keyboard.</p>
-   <nav class="actions" aria-label="Use Revision Spine"><a class="primary" href="./components/revision-spine/demo.html">Browse revisions ↗</a><a href="./components/revision-spine/README.md">API guide</a><a href="./components/revision-spine/index.js" download="revision-spine.js">Download JS</a></nav></div>
+   <nav class="actions" aria-label="Use Revision Spine"><a class="primary" href="./components/revision-spine/demo.html">Browse revisions ↗</a><a href="./components/revision-spine/README.md">API guide</a><a href="./components/revision-spine/index.js" download="revision-spine.js">Download JS</a></nav>
+   <div class="install" aria-label="Revision Spine GitHub Packages install command">
+    <p class="eyebrow">GITHUB PACKAGES</p>
+    <code id="revision-spine-install" tabindex="0">npm install @brajesh31-dev/revision-spine@1.0.0</code>
+    <button type="button" id="copy-revision-spine" hidden>Copy revision install command</button>
+    <p role="status" id="copy-revision-spine-status"></p>
+    <a href="https://github.com/brajesh31-dev/indexwell-ui/releases/tag/revision-spine-v1.0.0">Revision release and checksum ↗</a>
+   </div></div>
   </article>
  </section>
  <nav class="info" aria-label="Project documentation"><a href="./README.md">Quick start</a><a href="./docs/ARCHITECTURE.md">Architecture</a><a href="./docs/ACCESSIBILITY.md">Accessibility</a><a href="./SUPPORT.md">Support</a></nav>
  <footer class="foot"><span>Original code by <a href="https://github.com/brajesh31-dev">Brajesh Kumar</a> · <a href="./LICENSE">MIT</a></span><span>Indexwell UI / brajesh31</span></footer>
 </main>
 <script type="module">
-for(const name of ['folder-index','review-triage']){
+for(const name of ['folder-index','review-triage','revision-spine']){
  const button=document.getElementById('copy-'+name), command=document.getElementById(name+'-install');
  const status=document.getElementById('copy-'+name+'-status');
 button.hidden=false;
