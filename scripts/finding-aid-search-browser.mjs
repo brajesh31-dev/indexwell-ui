@@ -10,6 +10,11 @@ async function open(options){
   const page=await (await browser.newContext(options)).newPage();
   page.on('pageerror',e=>errors.push(e.message));
   assert((await page.goto(base))?.ok());
+  if(options.permissions?.includes('clipboard-read')){
+    await page.getByRole('button',{name:'Copy finding-aid install command',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('#copy-finding-aid-search-status')?.textContent==='Install command copied.');
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npm install @brajesh31-dev/finding-aid-search@1.0.0');
+  }
   await page.getByRole('link',{name:/Try searching the catalog/}).click();
   await page.evaluate(()=>customElements.whenDefined('iw-finding-aid-search'));
   const search=page.locator('iw-finding-aid-search');
@@ -26,7 +31,7 @@ async function open(options){
 try{
   for(let i=0;;i++){try{if((await fetch(base)).ok)break;}catch(e){if(i===49)throw e;}if(i===49)throw Error('No preview server');await new Promise(r=>setTimeout(r,70));}
   browser=await chromium.launch({executablePath:process.env.INDEXWELL_CHROMIUM||undefined,args:['--no-sandbox']});
-  const d=await open({viewport:{width:1360,height:1000}});
+  const d=await open({viewport:{width:1360,height:1000},permissions:['clipboard-read','clipboard-write']});
   assert.equal((await d.value()).records.length,5);
   const titles=async x=>(await x.value()).results.map(record=>record.title);
   await d.field.fill('harbor charts');
