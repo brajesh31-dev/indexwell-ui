@@ -12,6 +12,7 @@ Use the standalone component demos to verify what a visitor can do. A successful
 - [Reference Ledger scenarios](#reference-ledger-scenarios)
 - [Archive Selection Basket scenarios](#archive-selection-basket-scenarios)
 - [Citation Slip scenarios](#citation-slip-scenarios)
+- [Shelf Date Span scenarios](#shelf-date-span-scenarios)
 - [Check presentation and assets](#check-presentation-and-assets)
 - [Record a reproducible result](#record-a-reproducible-result)
 
@@ -25,7 +26,7 @@ npm run serve
 
 Open `http://127.0.0.1:4177/`, then follow the gallery's Folder Index Rail demo link. Set `PORT` to use a different port and stop the server with Ctrl+C. Use HTTP rather than a `file:` URL so browser modules load as they do in deployment. To test the staged output rather than the source tree, run `npm run build` and then `npm run serve -- dist`.
 
-Use `npm test` for the Node tests. For the Playwright Chromium suite, install the locked development tooling with `npm ci --ignore-scripts`, install Chromium with `npx --no-install playwright install chromium`, and run `npm run test:browser`. A previously installed runner and browser binary can be used offline. If dependencies or the browser are missing while offline, use manual browser testing and report which checks actually ran.
+Use `npm test` for the Node tests. For the Playwright Chromium suite, install the locked development tooling with `npm ci --ignore-scripts`, install Chromium with `npx --no-install playwright install chromium`, and run `npm run test:browser`. The quality workflow also runs `node scripts/verify-doc-links.mjs` to check repository-relative documentation paths and Markdown headings. That check does not fetch external links or claim that GitHub rendered every diagram. A previously installed runner and browser binary can be used offline. If dependencies or the browser are missing while offline, use manual browser testing and report which checks actually ran.
 
 ## Test the interaction contract
 
@@ -91,3 +92,10 @@ At 390 CSS pixels, operate a checkbox through a touchscreen event with reduced m
 Stage the gallery and run `node scripts/citation-slip-browser.mjs`. The desktop run changes the format with a keyboard, distinguishes a preview from a clipboard write, and compares what was copied with the visible value. It checks that text resembling markup stays a label, that a non-HTTP(S) URL does not create a citation target, and that programmatic record updates do not emit extra user events.
 
 The 390 CSS px viewport test uses touch, reduced motion, and a deterministic clipboard rejection. The readonly citation remains selectable and no successful-copy event is emitted. This is evidence about the fallback flow, not a statement that all mobile operating systems expose the same copy menu.
+
+
+## Shelf Date Span scenarios
+
+Run `node scripts/shelf-date-span-browser.mjs` against a staged build. Start with the default archive window. Set the end equal to the start and confirm records on that boundary remain in the result. An input edit changes the draft and count, but does not emit an applied change. Try an inverted range and verify that it cannot overwrite the last valid result.
+
+Brush across a different span and press Escape before releasing; the old draft must return. Brush again, release, and confirm nothing is applied until **Apply date span** is activated. Repeat the one-day case with touch at 390 CSS pixels and reduced motion. Unit tests should address leap days, invalid dates, time-zone-independent civil day conversion, duplicates in host records, and inclusive comparisons.
