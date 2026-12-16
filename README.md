@@ -38,6 +38,7 @@ Each control can be used by itself. Examples and illustration files stay with th
 | Archive Selection Basket | Collect an ordered shortlist with a visible limit, undo edits, and hand it off explicitly. | [Basket demo](components/archive-selection-basket/demo.html) · [Component API](components/archive-selection-basket/README.md) |
 | Citation Slip | Format a stable reference for a note or catalog entry, with explicit clipboard copy and a manual fallback. | [Citation demo](components/citation-slip/demo.html) · [Component API](components/citation-slip/README.md) |
 | Shelf Date Span | Preview and apply an inclusive date range, by calendar brush or native date fields. | [Date span demo](components/shelf-date-span/demo.html) · [Component API](components/shelf-date-span/README.md) |
+| Edition Proof | Compare two editions field by field, filter to changes, and navigate differences by keyboard. | [Edition comparison demo](components/edition-proof/demo.html) · [Component API](components/edition-proof/README.md) |
 
 These are compact controls for selected collections and single records. Use a searchable table or virtualized list for hundreds of files, then hand a focused subset to Indexwell. If your workflow needs shared state or real document access, put those concerns in your host application rather than assuming the demo implements them.
 
@@ -46,6 +47,7 @@ These are compact controls for selected collections and single records. Use a se
 | Workflow | Start with | Add when needed |
 | --- | --- | --- |
 | Review the latest press proof | Folder Index Rail to identify it by metadata | Revision Spine to inspect one prior revision without changing the document |
+| Audit a revised archival record | Edition Proof to compare old and new fields | Revision Spine when you need to browse several earlier editions instead |
 | Prepare material for an editorial check | Review Triage Tray to record a proposed review destination | Label Press to apply a controlled vocabulary and Reference Ledger to link supporting material |
 | Review material from a period | Shelf Date Span to preview and apply an inclusive window | Archive Selection Basket to collect a smaller working set from the results |
 | Gather records for an export step | Archive Selection Basket to build and hand off a bounded, ordered list | Citation Slip to format a standalone source reference; the host still owns export and permissions |
