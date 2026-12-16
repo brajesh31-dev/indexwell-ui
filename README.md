@@ -26,6 +26,7 @@ Indexwell is a small collection of independent Web Components for navigation aro
 | Control | What it does | Start here |
 | --- | --- | --- |
 | Folder Index Rail | Reveal and browse a small, named file group. Read one record without closing the index or moving away from the working set. | [Standalone demo](components/folder-index-rail/demo.html) · [Component API](components/folder-index-rail/README.md) |
+| Review Triage Tray | Move a document across review stages and undo a mistaken move without losing its identity. | [Triage demo](components/review-triage-tray/demo.html) · [Component API](components/review-triage-tray/README.md) |
 
 Use this control when the collection is compact enough to scan. Use a plain list or searchable table for hundreds of records. The module presents document metadata; it does not access a user's filesystem, manage records on a server, or upload anything.
 
