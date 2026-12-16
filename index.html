@@ -91,14 +91,21 @@
    <figure><img src="./components/archive-selection-basket/demo-assets/gallery.svg" width="540" height="720" loading="lazy" alt="Three editorial paper slips sit in a pale-blue sorting basket beside a numbered capacity ticket"></figure>
    <div class="words"><span class="eyebrow">06 / SHORTLIST &amp; HANDOFF</span><h2>Archive Selection Basket</h2>
    <p>Collect a short list for review or export. Keep the order you chose, see the available places, and hand off the list only when it is ready.</p>
-   <nav class="actions" aria-label="Use Archive Selection Basket"><a class="primary" href="./components/archive-selection-basket/demo.html">Try the selection basket ↗</a><a href="./components/archive-selection-basket/README.md">API guide</a><a href="./components/archive-selection-basket/index.js" download="archive-selection-basket.js">Download JS</a></nav></div>
+   <nav class="actions" aria-label="Use Archive Selection Basket"><a class="primary" href="./components/archive-selection-basket/demo.html">Try the selection basket ↗</a><a href="./components/archive-selection-basket/README.md">API guide</a><a href="./components/archive-selection-basket/index.js" download="archive-selection-basket.js">Download JS</a></nav>
+   <div class="install" aria-label="Archive Selection Basket GitHub Packages install command">
+    <p class="eyebrow">GITHUB PACKAGES</p>
+    <code id="archive-selection-basket-install" tabindex="0">npm install @brajesh31-dev/archive-selection-basket@1.0.0</code>
+    <button type="button" id="copy-archive-selection-basket" hidden>Copy basket install command</button>
+    <p role="status" id="copy-archive-selection-basket-status"></p>
+    <a href="https://github.com/brajesh31-dev/indexwell-ui/releases/tag/archive-selection-basket-v1.0.0">Basket release and checksum ↗</a>
+   </div></div>
   </article>
  </section>
  <nav class="info" aria-label="Project documentation"><a href="./README.md">Quick start</a><a href="./docs/ARCHITECTURE.md">Architecture</a><a href="./docs/ACCESSIBILITY.md">Accessibility</a><a href="./SUPPORT.md">Support</a></nav>
  <footer class="foot"><span>Original code by <a href="https://github.com/brajesh31-dev">Brajesh Kumar</a> · <a href="./LICENSE">MIT</a></span><span>Indexwell UI / brajesh31</span></footer>
 </main>
 <script type="module">
-for(const name of ['folder-index','review-triage','revision-spine','label-press','reference-ledger']){
+for(const name of ['folder-index','review-triage','revision-spine','label-press','reference-ledger','archive-selection-basket']){
  const button=document.getElementById('copy-'+name), command=document.getElementById(name+'-install');
  const status=document.getElementById('copy-'+name+'-status');
 button.hidden=false;
