@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/folder-index-rail",
+  "version": "1.0.0",
+  "description": "An accessible archive folder that opens to reveal a keyboard- and touch-friendly file index.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "sideEffects": ["./index.js"],
+  "exports": {
+    ".": {"types": "./index.d.ts", "import": "./index.js", "default": "./index.js"}
+  },
+  "files": ["index.js", "index.d.ts", "README.md", "LICENSE"],
+  "publishConfig": {"registry": "https://npm.pkg.github.com"},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/indexwell-ui.git",
+    "directory": "components/folder-index-rail"
+  }
+}
