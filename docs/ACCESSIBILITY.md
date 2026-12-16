@@ -13,6 +13,7 @@ Indexwell should be usable when the folder effect is shortened, when pointer inp
 - [Browse revisions without scrubbing](#browse-revisions-without-scrubbing)
 - [Read and edit record labels](#read-and-edit-record-labels)
 - [Link records without drawing](#link-records-without-drawing)
+- [Build and hand off a shortlist](#build-and-hand-off-a-shortlist)
 
 ## Folder Index Rail review
 
@@ -72,3 +73,12 @@ Label Press uses named native toggles with pressed state, a separate current-lab
 ## Link records without drawing
 
 Reference Ledger uses two labeled native selects and explicit buttons to Link, Unlink, and Undo. A line in the gutter hints at the current or proposed relation; it is not the only description. Verify the readable Current links region and announcement after commit. Previewing the two selected items must not change that list or imply that a link is saved. Keyboard and touch users can complete the task without tracing a wire or dragging a card.
+
+
+## Build and hand off a shortlist
+
+An available record is a native checkbox named by its title. The basket shows the accepted selection in insertion order; its remove buttons name the one record they affect. Space on a record and Enter on an action must be enough to add, remove, clear, undo, and hand off without a drag gesture.
+
+When the basket is full, keep selected records removable and explain why more cannot be added. Do not use a transient toast as the only explanation; the count and capacity reason should remain legible after animation settles. A handoff is a separate action from editing a shortlist. Keep it unavailable when there is nothing to hand off.
+
+At a narrow viewport, verify both the record list and the basket remain readable without horizontal scrolling. With reduced motion, the same checked state, count, selected order, and handoff remain available without movement. When extending the artwork, preserve checkbox labels and focus outlines rather than making the illustrated slips the only interactive surface.
