@@ -26,9 +26,11 @@ jobs:
       - run: node scripts/label-press-browser.mjs
       - run: node scripts/reference-ledger-browser.mjs
       - run: node scripts/archive-selection-basket-browser.mjs
+      - run: node scripts/citation-slip-browser.mjs
       - run: npm pack --dry-run ./components/folder-index-rail
       - run: npm pack --dry-run ./components/review-triage-tray
       - run: npm pack --dry-run ./components/revision-spine
       - run: npm pack --dry-run ./components/label-press
       - run: npm pack --dry-run ./components/reference-ledger
       - run: npm pack --dry-run ./components/archive-selection-basket
+      - run: npm pack --dry-run ./components/citation-slip
