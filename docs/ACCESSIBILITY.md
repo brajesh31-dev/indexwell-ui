@@ -16,6 +16,7 @@ Indexwell should be usable when the folder effect is shortened, when pointer inp
 - [Build and hand off a shortlist](#build-and-hand-off-a-shortlist)
 - [Copy a citation without a clipboard permission](#copy-a-citation-without-a-clipboard-permission)
 - [Change a date window without brushing](#change-a-date-window-without-brushing)
+- [Review edition differences by keyboard](#review-edition-differences-by-keyboard)
 
 ## Folder Index Rail review
 
@@ -100,3 +101,10 @@ Read the result at narrow widths with long titles and when optional metadata is 
 Shelf Date Span provides native fields for the starting and ending dates. Their display can follow the browser's locale even though the programmatic values remain `YYYY-MM-DD`. Users must be able to narrow, apply, and reset a window with those fields and named buttons. The pointer brush is an additional action, not a requirement for reaching a particular date.
 
 Show the draft and applied window distinctly. A preview count should not appear to confirm a filter before **Apply date span** is activated. When the start falls after the end, describe the problem in text and retain the previously applied results. Do not rearrange dates silently to make them valid. Test cancellation and repeated input without relying on color or motion to distinguish the committed state.
+
+
+## Review edition differences by keyboard
+
+Edition Proof keeps the field name associated with both comparison columns. “Before” and “After” must remain understandable at narrow widths. Meaningful labels such as “Not present” and “Empty value” should accompany the visual states; red or pale ink alone cannot communicate whether a field was removed or was deliberately left blank.
+
+The native **Show changes only** checkbox hides unchanged entries while leaving the editions untouched. **Next difference** moves focus to a meaningful field label, announces where it went, and works without a pointer. A filtered or empty comparison still needs a clear status and a path back to the unfiltered view.
