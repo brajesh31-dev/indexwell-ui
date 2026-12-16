@@ -12,6 +12,7 @@ Indexwell should be usable when the folder effect is shortened, when pointer inp
 - [Route a record without dragging](#route-a-record-without-dragging)
 - [Browse revisions without scrubbing](#browse-revisions-without-scrubbing)
 - [Read and edit record labels](#read-and-edit-record-labels)
+- [Link records without drawing](#link-records-without-drawing)
 
 ## Folder Index Rail review
 
@@ -66,3 +67,8 @@ Revision Spine provides labeled Previous and Next buttons and a native revision 
 ## Read and edit record labels
 
 Label Press uses named native toggles with pressed state, a separate current-label list, and an Undo button. Focus stays on the activated label; the committed result is announced separately. The stamp effect should never be the only sign that a label is applied. Use concise labels that remain distinguishable with the record hidden, and check that keyboard and touch users can undo the same last action.
+
+
+## Link records without drawing
+
+Reference Ledger uses two labeled native selects and explicit buttons to Link, Unlink, and Undo. A line in the gutter hints at the current or proposed relation; it is not the only description. Verify the readable Current links region and announcement after commit. Previewing the two selected items must not change that list or imply that a link is saved. Keyboard and touch users can complete the task without tracing a wire or dragging a card.
