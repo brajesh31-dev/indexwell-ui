@@ -1,11 +1,12 @@
 # Test Indexwell
 
-Use the standalone Folder Index Rail demo to verify what a visitor can do. A successful static build or attractive screenshot is not evidence that keyboard or touch navigation works.
+Use the standalone component demos to verify what a visitor can do. A successful static build or attractive screenshot is not evidence that keyboard or touch navigation works.
 
 ## Contents
 
 - [Preview from a local checkout](#preview-from-a-local-checkout)
 - [Test the interaction contract](#test-the-interaction-contract)
+- [Review Triage Tray scenarios](#review-triage-tray-scenarios)
 - [Check presentation and assets](#check-presentation-and-assets)
 - [Record a reproducible result](#record-a-reproducible-result)
 
@@ -26,14 +27,25 @@ Use `npm test` for the Node tests. For the Playwright Chromium suite, install th
 | Check | Procedure | Pass condition |
 | --- | --- | --- |
 | Initial render | Open the demo in a fresh context and inspect the first folder. Reload. | The rail and any initial selection agree with the example content; no missing local assets or page errors. |
-| Committed selection | Select one folder and then another. Read the result and inspect the documented change signal. | The correct accepted state appears once per real change, in the same order. |
+| Committed selection | Select one file and then another. Read the result and inspect the documented change signal. | The correct accepted state appears once per real change, in the same order. |
 | Navigation without activation | Open with the keyboard, move focus using arrows or Home/End, and inspect the selected ID before activating. | Roving focus changes without changing `selectedId` or emitting a select event. |
 | Keyboard and dismissal | Open with Space or Enter, activate a focused file, then press Escape. Repeat navigation with Shift+Tab. | Focus is visible; Escape publishes the close and restores focus to **Open folder**. |
 | Touch | Try a selection and a neighboring page scroll in a narrow viewport. Interrupt a gesture if applicable. | Wanted input selects or scrolls accurately, and interrupted input does not publish a selection. |
 | Reduced motion | Repeat normal activation and keyboard operations with the system or browser preference enabled. | The visible presentation can differ, but focus, accepted state, and output stay equivalent. |
-| Repeated changes | Activate different folders rapidly and click the current selection again. | No stale readout or transition result overrides the last accepted action; no duplicate changes for a no-op. |
+| Repeated changes | Activate different files rapidly and click the current selection again. | No stale readout or transition result overrides the last accepted action; no duplicate changes for a no-op. |
 
 When automating a check, drive it through buttons, links, key presses, and real browser pointer paths rather than assigning internal state. Assert the actual selected state and emitted values independently of timing. Prefer waiting for a documented stable result over inserting an arbitrary delay. Use a geometry check when a layout requirement cannot be tested with an accessible name or value.
+
+## Review Triage Tray scenarios
+
+Run `node scripts/triage-browser.mjs` after building the staged site. The browser follows the gallery link, uses the control through its labels, tests a real drag and Escape cancellation, then checks a narrow touch context with reduced motion.
+
+| Move | What to verify |
+| --- | --- |
+| Native destination | Choose another lane via a record’s Move control. The record keeps its ID and one committed event identifies both lanes. |
+| Direct drag | The preview may move, but the record is still in its original lane until a valid release. An invalid drop or Escape leaves it there. |
+| Undo | Undo restores the previous lane and announces the committed result. A single move must not create several undo steps. |
+| Layout and input | At 390 px, the lanes stack without horizontal page overflow; a touch visitor can use the move control without dragging. |
 
 ## Check presentation and assets
 
