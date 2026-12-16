@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Label Press · Indexwell UI</title>
+<meta name="description" content="Apply a controlled label to an editorial file, read the current marks, and undo the last press.">
+<meta name="author" content="Brajesh Kumar (brajesh31 / brajesh31-dev)">
+<link rel="canonical" href="https://brajesh31-dev.github.io/indexwell-ui/components/label-press/demo.html">
+<meta property="og:title" content="Label Press | Indexwell UI">
+<meta property="og:image" content="https://brajesh31-dev.github.io/indexwell-ui/components/label-press/demo-assets/gallery.svg">
+<meta property="og:image:alt" content="A pale-yellow label sheet with cobalt file stamps and a terracotta numbering press.">
+<script type="module" src="./index.js"></script>
+<style>
+:root{font:15px/1.5 system-ui,sans-serif;color-scheme:light;color:#293044;background:#edf1f1}*{box-sizing:border-box}body{margin:0}
+main{width:min(1050px,100% - 42px);margin:auto;padding:19px 0 32px}a{color:#364b72;text-underline-offset:3px}a:focus-visible{outline:2px solid #944837;outline-offset:3px}
+header{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #c8d6dc;padding-bottom:10px;font:700 .68rem/1.4 ui-monospace,monospace;letter-spacing:.10em}
+.lead{display:grid;grid-template-columns:1.7fr 1fr;align-items:end;gap:17px;padding:22px 0}.lead h1{font:italic 400 clamp(37px,5vw,64px)/.95 Georgia,serif;letter-spacing:-.05em;margin:0}.lead p{color:#556272;margin:4px 0 0;max-width:38ch}
+footer{border-top:1px solid #cbd7dd;margin-top:17px;padding-top:10px;color:#556272;font-size:.82rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){main{width:calc(100% - 26px);padding-top:13px}.lead{display:block;padding:17px 0}.lead p{margin-top:11px}}
+</style>
+<main>
+<header><a href="../../">INDEXWELL UI</a><span>ARCHIVE TOOLS / 05</span><a href="./README.md">API guide ↗</a></header>
+<section class="lead"><h1>Press a filing label.</h1><p>Label the field guide using controlled terms. An inked impression confirms the action, and the selected file shows every current label.</p></section>
+<iw-label-press></iw-label-press>
+<footer><span>Apply · Remove · Undo</span><a href="./index.js" download="label-press.js">Download standalone JS ↓</a></footer>
+</main>
+<script type="module">
+await customElements.whenDefined('iw-label-press');
+const press=document.querySelector('iw-label-press');
+press.record={id:'field-guide',title:'Coastal field guide',subtitle:'A–17 · Editorial proof, second edition'};
+press.labels=[
+ {id:'layout',title:'Layout checked',description:'Folio grid and crop positions reviewed.'},
+ {id:'source',title:'Source verified',description:'Attribution and assets reviewed.'},
+ {id:'copy',title:'Copy pass',description:'Captions and note text approved.'},
+ {id:'ready',title:'Ready to file',description:'All filing requirements met.'}
+];
+press.activeLabelIds=['layout'];
+</script>
+</html>
