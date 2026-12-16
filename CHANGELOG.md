@@ -2,6 +2,10 @@
 
 Component versions are independent of gallery deployments and starter archives. A demo being present does not mean a version has been published to a registry.
 
+## Shelf Date Span 1.0.0
+
+[Verified GitHub Release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/shelf-date-span-v1.0.0) and scoped GitHub Packages artifact. Preview and apply an inclusive civil-date window using native fields or a cancellable calendar brush.
+
 ## Citation Slip 1.0.0
 
 [Verified GitHub Release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/citation-slip-v1.0.0) and scoped GitHub Packages artifact. Format a stable archive citation, copy the exact selected text deliberately, or select it manually if clipboard permission is denied.
