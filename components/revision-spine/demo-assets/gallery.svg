@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="720" viewBox="0 0 540 720">
+<title>An open pale-blue revision register with a copper spine marker and three dated index tabs.</title>
+<defs><pattern id="linen" width="11" height="13" patternUnits="userSpaceOnUse"><path d="M2 2h7M4 9h4M7 2v5" stroke="#7d9ba5" stroke-width=".45" opacity=".23"/></pattern></defs>
+<path d="M0 0h540v720H0z" fill="#e6eceb"/><path d="M25 60h490v598H25z" fill="url(#linen)" stroke="#bacbcc"/>
+<path d="M39 112h460m-460 506h460" stroke="#a9bec6"/>
+<g fill="#45627b" font-family="monospace" font-size="12" letter-spacing="1.5"><text x="40" y="98">INDEXWELL / BOUND REGISTER</text><text x="40" y="639">REVISION SPINE / THREE DATED ENTRIES</text></g>
+<g transform="translate(59 183) rotate(-8 206 193)">
+ <path d="M7 26q82-21 185-3 104-19 219 3v382q-114-21-218 1Q92 390 7 412Z" fill="#667e91" opacity=".23"/>
+ <path d="M0 18q93-21 204-3 105-22 207 1v382q-112-17-206 3Q93 385 0 402Z" fill="#86a4b9" stroke="#5e8099"/>
+ <path d="M8 13q87-20 195-1 105-23 198 1v369q-109-22-196 1Q88 369 8 389Z" fill="#afc3d1" stroke="#7b99af"/>
+ <path d="M12 6q86-20 191 0 106-23 192 0v366q-113-20-191 4Q92 358 12 375Z" fill="#e3ecee" stroke="#9bb1bd"/>
+ <path d="M17 11q83-19 185 0v349q-103-20-185-2Z" fill="url(#linen)"/>
+ <path d="M203 5v371" stroke="#9db3bf" stroke-width="2"/>
+ <path d="M205 13q102-24 185 0v350q-86-19-185 3Z" fill="#fcf5df" stroke="#c7bda7"/>
+ <g fill="#4e6479" font-family="monospace" font-size="10"><text x="35" y="54">FIELD GUIDE / LINEAGE</text><text x="223" y="65">REVISION 02 / 03</text></g>
+ <text x="35" y="103" fill="#34495f" font-family="Georgia,serif" font-style="italic" font-size="27">Bound register</text>
+ <text x="223" y="112" fill="#34495f" font-family="Georgia,serif" font-style="italic" font-size="25">Registration</text>
+ <path d="M35 134h136m-136 10h115M35 208h143m-143 12h143m-143 11h143" stroke="#7798a7" opacity=".73"/>
+ <path d="M37 201v32m71-32v32m70-32v32" stroke="#63849a" stroke-width="1.5"/>
+ <rect x="93" y="187" width="28" height="42" rx="2" fill="#9d5a48" stroke="#844838"/>
+ <text x="107" y="212" text-anchor="middle" fill="#fff2d9" font-family="monospace" font-weight="700" font-size="11">02</text>
+ <path d="M224 136h148m-148 15h113m-113 37h148m-148 22h123m-123 22h133m-133 22h116" stroke="#b9a88d"/>
+ <g fill="#994f41"><circle cx="223" cy="185" r="2.7"/><circle cx="223" cy="208" r="2.7"/><circle cx="223" cy="229" r="2.7"/></g>
+ <g transform="translate(226 9)" font-family="monospace" font-size="9">
+  <rect x="0" y="-30" width="48" height="22" rx="2" fill="#d4e0e2" stroke="#93abbb"/><text x="6" y="-16" fill="#49647a">14 FEB</text>
+  <rect x="51" y="-31" width="48" height="22" rx="2" fill="#e6cfb9" stroke="#ae8e76"/><text x="57" y="-17" fill="#86493b">19 FEB</text>
+  <rect x="102" y="-29" width="48" height="22" rx="2" fill="#d6e2e2" stroke="#9bafba"/><text x="108" y="-15" fill="#49647a">24 FEB</text>
+ </g>
+ <rect x="223" y="304" width="123" height="24" rx="2" fill="#eee2cf"/>
+ <text x="233" y="319" fill="#8a4e3f" font-family="monospace" font-size="9" letter-spacing=".6">SELECTED / READ ONLY</text>
+</g>
+<path d="M432 487l15 8-85 104-21 8 8-26z" fill="#985d4b" stroke="#724537"/><path d="m340 607 9-26 13 18z" fill="#d5b28d"/>
+</svg>
