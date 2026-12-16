@@ -8,11 +8,16 @@
 
 </div>
 
-Indexwell is a small collection of independent Web Components for navigation around working files. It treats a folder as a place you can open, scan, and leave intact, not as a decorative card. The first control is **Folder Index Rail**. It opens a labeled folder, keeps the contents visible while you read one item's details, and returns focus to the folder when you close it.
+Indexwell is a collection of independent Web Components for a working archive. It covers the small decisions that happen between opening and reviewing a file: find the right record, inspect a revision, route a review, label or link a document, collect a shortlist, and format a citation.
+
+[Open the live gallery](https://brajesh31-dev.github.io/indexwell-ui/) · [Browse releases](https://github.com/brajesh31-dev/indexwell-ui/releases) · [Ask a question](https://github.com/brajesh31-dev/indexwell-ui/discussions)
+
+Each control can be used by itself. Examples and illustration files stay with the gallery; your production bundle only needs the component module. No component reads your filesystem, sends documents to a server, or installs a runtime dependency.
 
 ## Contents
 
-- [📂 Explore the control](#explore-the-control)
+- [📂 Explore the controls](#explore-the-controls)
+- [🗂️ Put the controls to work](#put-the-controls-to-work)
 - [⚡ Run the gallery](#run-the-gallery)
 - [🔌 Use a standalone module](#use-a-standalone-module)
 - [⌨️ Learn the interaction](#learn-the-interaction)
@@ -21,7 +26,7 @@ Indexwell is a small collection of independent Web Components for navigation aro
 - [📚 Documentation and support](#documentation-and-support)
 - [⚖️ License](#license)
 
-## Explore the control
+## Explore the controls
 
 | Control | What it does | Start here |
 | --- | --- | --- |
@@ -31,8 +36,28 @@ Indexwell is a small collection of independent Web Components for navigation aro
 | Label Press | Apply and remove controlled vocabulary labels on one record, with a readable current-label list and undo. | [Label demo](components/label-press/demo.html) · [Component API](components/label-press/README.md) |
 | Reference Ledger | Preview a relationship between two records, link them intentionally, and undo or unlink. | [Reference demo](components/reference-ledger/demo.html) · [Component API](components/reference-ledger/README.md) |
 | Archive Selection Basket | Collect an ordered shortlist with a visible limit, undo edits, and hand it off explicitly. | [Basket demo](components/archive-selection-basket/demo.html) · [Component API](components/archive-selection-basket/README.md) |
+| Citation Slip | Format a stable reference for a note or catalog entry, with explicit clipboard copy and a manual fallback. | [Citation demo](components/citation-slip/demo.html) · [Component API](components/citation-slip/README.md) |
 
-Use this control when the collection is compact enough to scan. Use a plain list or searchable table for hundreds of records. The module presents document metadata; it does not access a user's filesystem, manage records on a server, or upload anything.
+These are compact controls for selected collections and single records. Use a searchable table or virtualized list for hundreds of files, then hand a focused subset to Indexwell. If your workflow needs shared state or real document access, put those concerns in your host application rather than assuming the demo implements them.
+
+## Put the controls to work
+
+| Workflow | Start with | Add when needed |
+| --- | --- | --- |
+| Review the latest press proof | Folder Index Rail to identify it by metadata | Revision Spine to inspect one prior revision without changing the document |
+| Prepare material for an editorial check | Review Triage Tray to record a proposed review destination | Label Press to apply a controlled vocabulary and Reference Ledger to link supporting material |
+| Gather records for an export step | Archive Selection Basket to build and hand off a bounded, ordered list | Citation Slip to format a standalone source reference; the host still owns export and permissions |
+
+```mermaid
+flowchart LR
+  Records["Host-supplied records and access rules"] --> Control["One Indexwell component"]
+  Control --> State["Readable preview and selected state"]
+  User["Explicit user action"] --> Control
+  Control --> Event["Documented DOM event"]
+  Event --> Host["Host chooses whether to persist, route, or export"]
+```
+
+Keep stable IDs in your application. Send user-visible titles as metadata and use the accepted action event as the integration point. Do not infer saved state from a paper animation, and do not grant access to a document solely because a component renders its name.
 
 ## Run the gallery
 
