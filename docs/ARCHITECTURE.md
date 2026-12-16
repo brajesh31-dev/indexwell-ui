@@ -16,6 +16,7 @@ Indexwell UI is a light archival interface: controls should reveal filing struct
 - [Shortlist edits are separate from handoff](#shortlist-edits-are-separate-from-handoff)
 - [Citation formatting and copying are separate](#citation-formatting-and-copying-are-separate)
 - [Date previews do not apply filters](#date-previews-do-not-apply-filters)
+- [Edition comparisons leave source records intact](#edition-comparisons-leave-source-records-intact)
 
 ## Repository layers
 
@@ -143,3 +144,20 @@ flowchart LR
 ```
 
 A dashboard should update its own results when it receives `shelfdatespanchange`, not on every pointer move. Keep pagination, record permissions, storage and network requests in the host. Use the component for a compact working set, not as a query engine for an entire archive.
+
+
+## Edition comparisons leave source records intact
+
+Edition Proof aligns two ordered sets of fields by stable ID. A missing field remains distinct from a present empty string. A renamed or differently ordered entry cannot be reliably aligned by its label or position; use the same stable ID on both sides when it represents the same field. This is a field comparison, not a document merge tool or a word-by-word text diff.
+
+```mermaid
+flowchart LR
+  Old["Before fields"] --> Align["Align by field ID"]
+  New["After fields"] --> Align
+  Align --> Status["Added / removed / changed / unchanged"]
+  Status --> Table["Accessible comparison table"]
+  Filter["Show changes only"] --> Table
+  Next["Next difference"] --> Focus["Move focus to a changed row"]
+```
+
+Filtering constrains the visible rows without rewriting the source arrays, changing field values, or equating absence with blank text. The host decides which editions can be viewed and how to persist any later correction, with its own edit and conflict rules.
