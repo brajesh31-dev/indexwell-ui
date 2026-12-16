@@ -11,6 +11,11 @@ async function open(options){
   const page=await (await browser.newContext(options)).newPage();
   page.on('pageerror',e=>errors.push(e.message));
   assert((await page.goto(base))?.ok());
+  if(options.permissions?.includes('clipboard-read')){
+    await page.getByRole('button',{name:'Copy edition install command',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('#copy-edition-proof-status')?.textContent==='Install command copied.');
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npm install @brajesh31-dev/edition-proof@1.0.0');
+  }
   await page.getByRole('link',{name:/Try comparing editions/}).click();
   await page.evaluate(()=>customElements.whenDefined('iw-edition-proof'));
   const proof=page.locator('iw-edition-proof');
@@ -26,7 +31,7 @@ async function open(options){
 try{
   for(let i=0;;i++){try{if((await fetch(base)).ok)break;}catch(e){if(i===49)throw e;}if(i===49)throw Error('No preview server');await new Promise(r=>setTimeout(r,70));}
   browser=await chromium.launch({executablePath:process.env.INDEXWELL_CHROMIUM||undefined,args:['--no-sandbox']});
-  const d=await open({viewport:{width:1360,height:1000}});
+  const d=await open({viewport:{width:1360,height:1000},permissions:['clipboard-read','clipboard-write']});
   assert(await d.proof.getByRole('columnheader',{name:'Before',exact:true}).isVisible());
   assert(await d.proof.getByRole('columnheader',{name:'After',exact:true}).isVisible());
   assert.equal(await d.proof.evaluate(e=>typeof e.before),'function');
