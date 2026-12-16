@@ -1,2 +1,118 @@
-# indexwell-ui
-Browser-native archive controls for finding and reviewing working files.
+<div align="center">
+
+# Indexwell UI
+
+**Find the right document without losing your place.**
+
+<img src="art/indexwell-banner.svg" width="850" alt="Three ruled archive cards and indigo lettering on a chalk-blue desk">
+
+</div>
+
+Indexwell is a small collection of independent Web Components for navigation around working files. It treats a folder as a place you can open, scan, and leave intact, not as a decorative card. The first control is **Folder Index Rail**. It opens a labeled folder, keeps the contents visible while you read one item's details, and returns focus to the folder when you close it.
+
+## Contents
+
+- [📂 Explore the control](#explore-the-control)
+- [⚡ Run the gallery](#run-the-gallery)
+- [🔌 Use a standalone module](#use-a-standalone-module)
+- [⌨️ Learn the interaction](#learn-the-interaction)
+- [📦 Choose a distribution route](#choose-a-distribution-route)
+- [🧪 Verify a change](#verify-a-change)
+- [📚 Documentation and support](#documentation-and-support)
+- [⚖️ License](#license)
+
+## Explore the control
+
+| Control | What it does | Start here |
+| --- | --- | --- |
+| Folder Index Rail | Reveal and browse a small, named file group. Read one record without closing the index or moving away from the working set. | [Standalone demo](components/folder-index-rail/demo.html) · [Component API](components/folder-index-rail/README.md) |
+
+Use this control when the collection is compact enough to scan. Use a plain list or searchable table for hundreds of records. The module presents document metadata; it does not access a user's filesystem, manage records on a server, or upload anything.
+
+## Run the gallery
+
+Use the Node version in [`.node-version`](.node-version). The only development dependency is the browser test runner; the component itself has no runtime dependencies.
+
+```sh
+npm ci --ignore-scripts
+npm run serve
+```
+
+Open `http://127.0.0.1:4177/` and choose **Open the live demo**. Open the folder, choose Press proof, and compare the selected card with its detail panel. Turn off motion in the browser or operating system and repeat the task: the result stays the same even when the reveal is immediate. Serve over HTTP, not `file:`, so the module loads consistently.
+
+## Use a standalone module
+
+Save [the component module](components/folder-index-rail/index.js), serve it alongside your application, and import it once. This minimal example uses your own metadata instead of the demo records:
+
+```html
+<script type="module">
+  import "./folder-index-rail.js";
+  const folder = document.querySelector("iw-folder-index-rail");
+  folder.files = [
+    {
+      id: "press-proof",
+      title: "Press proof",
+      subtitle: "Second edition",
+      format: "PDF",
+      revision: "02",
+      description: "Approved color separation for the field guide.",
+      checks: ["Registration checked"],
+      kind: "proof"
+    }
+  ];
+  folder.addEventListener("folderindexchange", ({ detail }) => {
+    if (detail.action === "select") console.log(detail.selectedId);
+  });
+</script>
+<iw-folder-index-rail></iw-folder-index-rail>
+```
+
+The demo art is optional and separate from publishing packages. The public event describes a user decision, not every intermediate frame. Persist your own stable identifiers and permission checks outside the component.
+
+## Learn the interaction
+
+| Task | Input |
+| --- | --- |
+| Reveal the document index | Activate Open folder with a click, tap, Enter, or Space. |
+| Move focus across the visible documents | Use arrow keys or Home and End while a file is focused. |
+| Show a document's record | Activate its card. Focus and selection are separate. |
+| Return to the closed folder | Use Close folder or Escape, then continue from the folder toggle. |
+| Work without animation | Enable reduced motion. File labels, focus and selection are retained. |
+
+## Choose a distribution route
+
+| Need | Route |
+| --- | --- |
+| Try a component | Use the locally served gallery or the GitHub Pages gallery after deployment is verified. |
+| Use it without a package manager | Download the standalone module from its gallery card. |
+| Pin a package version | Use the documented scoped GitHub Packages command only after its corresponding release is verified. |
+| Install without registry setup | Use the checksummed GitHub Release archive once it is listed; install it with `npm install ./archive.tgz`. |
+| Start a new archive-themed project | Follow the [starter guide](TEMPLATE.md). The private root workspace is never an umbrella package. |
+
+Public npm is a separate channel and is not published by this project's workflows.
+
+## Verify a change
+
+```sh
+npm test
+npx --no-install playwright install chromium
+npm run build
+npm run test:browser
+```
+
+Check the folder with mouse, keyboard and a narrow emulated-touch viewport. Confirm the document index never traps focus when folded, the card selection selects the exact record, and its text stays text. The [testing guide](docs/TESTING.md) explains how to distinguish local evidence from exact hosted release evidence.
+
+## Documentation and support
+
+| Looking for | Start here |
+| --- | --- |
+| Runtime and document-state boundaries | [Architecture](docs/ARCHITECTURE.md) |
+| Focus, reachability, and reduced motion | [Accessibility](docs/ACCESSIBILITY.md) |
+| Browser verification and packaging | [Testing](docs/TESTING.md) · [Release](docs/RELEASE.md) |
+| Contribution workflow and behavior | [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) |
+| Support or private reporting | [Support](SUPPORT.md) · [Security](SECURITY.md) |
+| Maintainer and distribution decisions | [Maintainers](MAINTAINERS.md) · [Changelog](CHANGELOG.md) |
+
+## License
+
+The original Indexwell source and exercises are distributed under the [MIT License](LICENSE) by [Brajesh Kumar](https://github.com/brajesh31-dev) (`brajesh31`, `brajesh31-dev`). Demo files are original test content, not a permission to redistribute private documents or assets supplied by an application.
