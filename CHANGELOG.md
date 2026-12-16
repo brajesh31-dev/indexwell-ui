@@ -2,6 +2,10 @@
 
 Component versions are independent of gallery deployments and starter archives. A demo being present does not mean a version has been published to a registry.
 
+## Indexwell UI Starter Template 1.0.0
+
+[Published GitHub Release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/template-v1.0.0) with ten independent component folders, their demos and tests, a cleanly installable starter workspace, and the composed archive example. The ZIP and SHA-256 checksum were downloaded and verified before linking this release. This is not an umbrella package.
+
 ## Finding Aid Search 1.0.0
 
 [Verified GitHub Release](https://github.com/brajesh31-dev/indexwell-ui/releases/tag/finding-aid-search-v1.0.0) and scoped GitHub Packages artifact. Search and narrow a local archive catalog by type, then hand off the selected record only when asked.
