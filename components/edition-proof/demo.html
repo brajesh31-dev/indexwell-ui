@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Edition Proof · Indexwell UI</title><meta name="description" content="Compare two archive editions field by field with a tactile, accessible proof desk.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4eee3;color:#292c49;font:1rem/1.55 system-ui,sans-serif}main{width:min(69rem,calc(100% - 2rem));margin:2rem auto 4rem}a{color:#424b84}header{border-bottom:1px solid #c7bbaa;padding-bottom:1rem;margin-bottom:1.4rem}.kicker{font:700 .73rem system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#883831}h1{font:500 clamp(2.4rem,8vw,5.1rem)/1 Georgia,serif;margin:.32em 0 .22em;letter-spacing:-.055em}p{max-width:53ch}.desk{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(11rem,1fr);gap:1rem;align-items:start}figure{margin:0;background:#ede2d1;border:1px solid #c7bbaa}img{display:block;width:100%;height:auto}figcaption{font-size:.82rem;padding:.65rem .8rem;color:#4e4657}footer{margin-top:1.75rem;border-top:1px solid #c7bbaa;padding-top:.9rem;overflow-wrap:anywhere}@media(max-width:680px){main{margin-top:1rem}.desk{grid-template-columns:1fr}figure{max-width:23rem}}
+</style></head>
+<body><main>
+<header><a href="../../index.html">Indexwell gallery</a><p class="kicker">Archive tools / 09 · Field comparison</p><h1>Edition Proof</h1><p>Check the spring catalogue against its previous edition. Walk the differences, notice a missing field, and confirm which entry deliberately started blank.</p></header>
+<div class="desk"><iw-edition-proof></iw-edition-proof><figure><img src="./demo-assets/gallery.svg" width="540" height="720" alt="Two offset ivory edition proofs with indigo rules and an ink-red difference tab beside changed archive fields."><figcaption>Catalogue / desk proof — checked fields are read-only.</figcaption></figure></div>
+<footer><a href="https://github.com/brajesh31-dev/indexwell-ui/tree/main/components/edition-proof">Component source and install documentation</a> · <a href="./index.js" download>Download standalone browser module</a></footer>
+</main>
+<script type="module">
+import './index.js';
+const proof = document.querySelector('iw-edition-proof');
+proof.beforeFields = [
+  {id:'title',label:'Title',value:'Harbour soundings'},
+  {id:'call-number',label:'Call number',value:'MAP / 0041'},
+  {id:'former-shelf',label:'Former shelf',value:'West annex · drawer 3'},
+  {id:'abstract',label:'Abstract',value:''}
+];
+proof.afterFields = [
+  {id:'title',label:'Title',value:'Harbour soundings'},
+  {id:'call-number',label:'Call number',value:'MAP / 0041-A'},
+  {id:'abstract',label:'Abstract',value:'Six annotated tide sheets.'},
+  {id:'rights-note',label:'Rights note',value:'Reading room reference copy'}
+];
+</script></body></html>
