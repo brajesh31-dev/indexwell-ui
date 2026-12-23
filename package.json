@@ -9,6 +9,6 @@
     "build": "node scripts/stage.mjs",
     "serve": "node scripts/serve.mjs"
   },
-  "devDependencies": { "playwright": "1.66.0" },
+  "devDependencies": { "playwright": "1.66.1" },
   "engines": { "node": ">=22" }
 }
